@@ -3,7 +3,7 @@
 **Technion — Israel Institute of Technology**  
 **Course:** Selected Topics: Generative AI Tools — Winter — `00360714` (`נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714`)
 
-- **Live Project Website (EN / עברית):** https://saurav997.github.io/Hackathon/
+- **Live Project Website (EN / עברית):** https://sauravoftechnion.github.io/Hackathon/
 - **Technical Report (PDF):** [`ESP32_Weather_App_Report.pdf`](./ESP32_Weather_App_Report.pdf)
 - **Firmware Source & Binaries:** [`firmware/`](./firmware/)
 - **Live Hardware Demonstration Video:** [`Videos/Video1.mp4`](./Videos/Video1.mp4)
