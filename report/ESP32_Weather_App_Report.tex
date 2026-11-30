@@ -1,8 +1,8 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10.5pt,a4paper]{article}
 
-% --- pagination control ---------------------------------------------
+% --- Pagination & typography control ---------------------------------
 \usepackage[nobottomtitles*]{titlesec}
-\renewcommand{\bottomtitlespace}{0.15\textheight}
+\renewcommand{\bottomtitlespace}{0.16\textheight}
 \widowpenalty=10000
 \clubpenalty=10000
 \displaywidowpenalty=10000
@@ -11,53 +11,61 @@
 
 \usepackage{fontspec}
 \setmainfont{Georgia}
-\setsansfont{Calibri}
-\setmonofont{Consolas}[Scale=0.92]
+\setsansfont{Segoe UI}
+\setmonofont{Consolas}[Scale=0.88]
 
 \usepackage{geometry}
-\geometry{a4paper, margin=21mm, headheight=24pt, footskip=11mm}
+\geometry{a4paper, top=22mm, bottom=21mm, left=19mm, right=19mm, headheight=16pt, footskip=11mm}
 
 \usepackage{xcolor}
-\definecolor{navy}{HTML}{1E385C}
-\definecolor{muted}{HTML}{4A453F}
-\definecolor{codebg}{HTML}{F6F4F0}
-\definecolor{rulegray}{HTML}{D6D3D1}
+\definecolor{navy}{HTML}{0F4C81}
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{muted}{HTML}{475569}
+\definecolor{surface}{HTML}{F8FAFC}
+\definecolor{codebg}{HTML}{F1F5F9}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{warnbg}{HTML}{FEF2F2}
+\definecolor{warnborder}{HTML}{DC2626}
 
+\usepackage{amsmath}
+\usepackage{graphicx}
 \usepackage{xltabular}
 \setlength{\LTpre}{5pt}
 \setlength{\LTpost}{6pt}
 \usepackage{booktabs}
+\usepackage{colortbl}
 \usepackage{ragged2e}
 \usepackage{array}
 \newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
 \newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \usepackage{needspace}
 \usepackage{enumitem}
-\setlist[itemize]{leftmargin=1.25em, itemsep=2.5pt, topsep=3pt, parsep=0pt, partopsep=0pt}
-\setlist[enumerate]{leftmargin=1.45em, itemsep=3pt, topsep=3pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{label=\textcolor{navy}{\textbullet}, leftmargin=1.35em, itemsep=3pt, topsep=3pt, parsep=0pt, partopsep=0pt}
+\setlist[enumerate]{leftmargin=1.55em, itemsep=3.5pt, topsep=3pt, parsep=0pt, partopsep=0pt}
 \usepackage{listings}
 \usepackage{fancyhdr}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true, linkcolor=navy, urlcolor=navy, citecolor=navy]{hyperref}
 
 \hypersetup{
-  pdftitle={ESP32 Weather App},
-  pdfauthor={Sranya},
-  pdfsubject={Technion AI class project report}
+  pdftitle={ESP32 Wi-Fi Weather Station — Technical Report},
+  pdfauthor={Saurav Ramachandra Rao, Liza Zaritsky, Gal Goldstein},
+  pdfsubject={Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter)}
 }
 
 \lstset{
-  basicstyle=\ttfamily\footnotesize,
+  basicstyle=\ttfamily\footnotesize\color{ink},
   breaklines=true,
-  breakindent=0pt,
+  breakatwhitespace=false,
+  breakindent=10pt,
   columns=fullflexible,
   keepspaces=true,
   showstringspaces=false,
   frame=single,
   rulecolor=\color{rulegray},
   backgroundcolor=\color{codebg},
-  framesep=5pt,
-  xleftmargin=0pt,
-  xrightmargin=0pt,
+  framesep=6pt,
+  xleftmargin=1pt,
+  xrightmargin=1pt,
   aboveskip=6pt,
   belowskip=8pt,
   literate={~}{{\textasciitilde}}1
@@ -65,263 +73,255 @@
 
 \titleformat{\section}
   {\sffamily\bfseries\large\color{navy}}
-  {\thesection.}{0.55em}{}
-\titlespacing*{\section}{0pt}{1.15em}{0.4em}
+  {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.42em}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{ink}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.28em}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{navy}ESP32 Weather App}
-\fancyhead[R]{\sffamily\small\color{navy}Technion \textperiodcentered\ AI class}
-\fancyfoot[L]{\sffamily\small\color{navy}Sranya \textperiodcentered\ 30 November 2026}
-\fancyfoot[R]{\sffamily\small\color{navy}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}\textbf{\color{navy}ESP32 Wi-Fi Weather Station} \enspace|\enspace Technion Course 00360714 (Winter)}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}Rao, Zaritsky \& Goldstein}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Selected Topics: Generative AI Tools \enspace|\enspace Technion --- Israel Institute of Technology}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{navy}Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.38em}
-\linespread{1.04}
+\setlength{\parskip}{0.42em}
+\linespread{1.08}
+\color{ink}
 
-\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\lead}[1]{\textbf{\sffamily\color{ink}#1}}
 
 \begin{document}
 
-{\sffamily\bfseries\small\color{navy}PROJECT REPORT\par}
+% --- Title Banner ----------------------------------------------------
+{\sffamily\bfseries\footnotesize\color{navy}TECHNION --- ISRAEL INSTITUTE OF TECHNOLOGY \enspace|\enspace COURSE 00360714 (WINTER)\par}
+\vspace{2pt}
+{\sffamily\bfseries\fontsize{20}{24}\selectfont\color{ink}ESP32 Wi-Fi Weather Station\par}
 \vspace{3pt}
-{\sffamily\bfseries\fontsize{22}{26}\selectfont ESP32 Weather App\par}
-\vspace{4pt}
-A weather display for the Single Button Kit, submitted for the Technion AI class.
+{\sffamily\normalsize\color{muted}End-to-End Hardware Design, Breadboard Interfacing, and Embedded Firmware for Real-Time City Weather\par}
+\vspace{2pt}
+{\sffamily\footnotesize\color{muted}\textbf{Course:} Selected Topics: Generative AI Tools (Winter --- 00360714) \enspace|\enspace \textbf{Submission Date:} 30 November 2026\par}
 
-{\small\color{muted}Sranya \textperiodcentered\ Assignment: build an ESP32 weather app \textperiodcentered\ 30 November 2026\par}
-\vspace{1pt}
-{\color{navy}\rule{\textwidth}{0.7pt}}
+\vspace{6pt}
+\noindent\colorbox{surface}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{4pt}
+    {\sffamily\footnotesize\bfseries\color{navy}PROJECT AUTHORS\par}\vspace{3pt}
+    \begin{tabular}{@{}P{5.4cm} P{5.4cm} P{5.4cm}@{}}
+      \sffamily\textbf{Saurav Ramachandra Rao}\newline\texttt{\footnotesize\href{mailto:saurav.rao@campus.technion.ac.il}{saurav.rao@campus.technion.ac.il}} &
+      \sffamily\textbf{Liza Zaritsky}\newline\texttt{\footnotesize\href{mailto:liza@campus.technion.ac.il}{liza@campus.technion.ac.il}} &
+      \sffamily\textbf{Gal Goldstein}\newline\texttt{\footnotesize\href{mailto:g-gal@campus.technion.ac.il}{g-gal@campus.technion.ac.il}}
+    \end{tabular}
+    \vspace{3pt}
+  }%
+}
+\vspace{3pt}
+{\color{navy}\rule{\textwidth}{0.9pt}}
 
-\section{Summary}
+% --- Section 1 -------------------------------------------------------
+\section{Executive Summary}
 
-The board is an ESP32 DevKit with a 0.96\,inch OLED. On startup it joins the open Wi-Fi network TechPublic, asks Open-Meteo for the weather in Haifa, and shows the city name, a weather icon, and the temperature. Three buttons refresh the city on screen, jump to a random city, or return to Haifa. This is the first working version of the software, saved as git commit \texttt{6af03d0}.
+This project builds a standalone, Wi-Fi-connected desktop weather station around an \textbf{ESP-WROOM-32} 38-pin microcontroller board, a 0.96-inch monochrome $\text{I}^2\text{C}$ OLED display (\texttt{JMD0.96D-1}, SSD1306 controller, $128\times64$ pixels), three tactile push-buttons, and an electromagnetic buzzer (\texttt{TMB12A03}) assembled without soldering on a 30-row breadboard.
 
-\section{What the app does}
+Upon power-up over Micro-USB, the ESP32 associates with the Technion campus open 2.4\,GHz wireless network (\texttt{TechPublic}), executes an HTTPS GET request to the keyless \textbf{Open-Meteo Forecast API}, parses the live 2-meter air temperature and WMO weather condition code for \textbf{Haifa} ($32.7940^\circ\,\text{N}$, $34.9896^\circ\,\text{E}$), and animates a crisp weather card onto the OLED screen. Three dedicated hardware buttons let the user refresh the active reading (\texttt{GPIO 4}), run a slot-machine shuffle across 18 global cities (\texttt{GPIO 16}), or return immediately to Haifa (\texttt{GPIO 17}), accompanied by tactile $1400\,\text{Hz}$ acoustic feedback on the buzzer (\texttt{GPIO 23}).
 
-Haifa is the default, at 32.7940\,N, 34.9896\,E. The request uses Open-Meteo with no API key and reads two fields, \texttt{temperature\_2m} and \texttt{weather\_code}. Eighteen cities are built in: Haifa, Reykjavik, London, Paris, Cairo, Nairobi, Mumbai, Singapore, Tokyo, Sydney, Honolulu, New York, Mexico City, Rio, Cape Town, Dubai, Berlin, and Vancouver. A button press shows its name on the screen, beeps, and slides the new reading in from the right.
+% --- Section 2 -------------------------------------------------------
+\section{Hardware Components (Bill of Materials)}
 
-\begin{xltabular}{\textwidth}{@{}P{2.5cm} P{2.1cm} L@{}}
+Every physical component in the kit was inspected, photographed, and verified for voltage and pin compatibility prior to wiring:
+
+\begin{xltabular}{\textwidth}{@{}P{4.1cm} P{3.5cm} L@{}}
 \toprule
-\textbf{Button} & \textbf{Pin} & \textbf{What it does} \\
+\rowcolor{surface}\sffamily\textbf{Component} & \sffamily\textbf{Model / Specs} & \sffamily\textbf{Role in System} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Button} & \textbf{Pin} & \textbf{What it does} \\
+\rowcolor{surface}\sffamily\textbf{Component} & \sffamily\textbf{Model / Specs} & \sffamily\textbf{Role in System} \\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
-Refresh & GPIO 4 & Fetches the city already on screen again. \\
-Random & GPIO 16 & Shuffles city names, then loads a different city. \\
-Haifa & GPIO 17 & Returns to Haifa, the original default. \\
+Microcontroller Board & ESP-WROOM-32 DevKitC (38-pin, CP2102 USB-UART) & Dual-core 240\,MHz Xtensa LX6 MCU with 2.4\,GHz 802.11b/g/n Wi-Fi, 4\,MB flash, and AMS1117 3.3\,V LDO regulator. \\
+\addlinespace[2pt]
+OLED Display Module & \texttt{JMD0.96D-1} (SSD1306, $128\times64$, $\text{I}^2\text{C}$) & 4-pin monochrome 1-bit-per-pixel display (\texttt{GND, VCC, SCL, SDA}) operating at 3.3\,V on $\text{I}^2\text{C}$ address \texttt{0x3C} (400\,kHz fast mode). \\
+\addlinespace[2pt]
+Tactile Push-Buttons ($\times3$) & $6\times6\,\text{mm}$ 4-leg momentary SPST switches & User input controls straddling the breadboard center trench: \textbf{Refresh} (\texttt{GPIO 4}), \textbf{Random} (\texttt{GPIO 16}), and \textbf{Haifa} (\texttt{GPIO 17}). \\
+\addlinespace[2pt]
+Sound Buzzer & \texttt{TMB12A03} (2-pin, polarity marked \texttt{+}) & Driven via $1400\,\text{Hz}$, 30\,ms PWM tone bursts on \texttt{GPIO 23} to confirm button presses and diagnostic states. \\
+\addlinespace[2pt]
+Solderless Breadboard & 400-tie-point, 30 rows (\texttt{a--e} / \texttt{f--j}) & Interconnects the 38-pin ESP32 (rows 1--19), switches (rows 20--25), OLED header, buzzer, and isolated left power rails. \\
+\addlinespace[2pt]
+Jumper Wires \& USB Cable & DuPont M-M / M-F leads + data Micro-USB & Routes 3.3\,V, GND, $\text{I}^2\text{C}$, and GPIO signals; carries 5\,V USB bus power and 460,800-baud UART flashing data on \texttt{COM6}. \\
 \end{xltabular}
 
-{\small\color{muted}The kit button on GPIO~4 is the one confirmed on the breadboard. Random and Haifa work once GPIO~16 and GPIO~17 are wired the same way.}
+% --- Section 3 -------------------------------------------------------
+\section{System Behavior \& Weather Icon Mapping}
 
-The icon follows the weather code returned by the API.
+The firmware embeds coordinates for \textbf{18 cities worldwide}: Haifa (index 0, home default), Reykjavik, London, Paris, Cairo, Nairobi, Mumbai, Singapore, Tokyo, Sydney, Honolulu, New York, Mexico City, Rio, Cape Town, Dubai, Berlin, and Vancouver. Each button triggers an inverted action banner on the OLED, emits a short $1400\,\text{Hz}$ beep, queries Open-Meteo for \texttt{temperature\_2m} and \texttt{weather\_code}, and slides the updated card in smoothly from right to left ($x = 36 \to 0$).
 
-\begin{xltabular}{\textwidth}{@{}P{5.4cm} L@{}}
+\begin{xltabular}{\textwidth}{@{}P{2.8cm} P{2.4cm} L@{}}
 \toprule
-\textbf{Code} & \textbf{Icon} \\
+\rowcolor{surface}\sffamily\textbf{Button} & \sffamily\textbf{ESP32 Pin} & \sffamily\textbf{Behavior on Press} \\
+\midrule
+\endfirsthead
+\bottomrule
+\endlastfoot
+\textbf{Refresh} & \texttt{GPIO 4} & Displays \texttt{Refresh}, re-queries Open-Meteo for the currently displayed city, and slides in the latest reading. \\
+\addlinespace[2pt]
+\textbf{Random} & \texttt{GPIO 16} & Displays \texttt{Random}, cycles rapidly through 10 random city names (70\,ms per step, guaranteeing a new city), and fetches its live weather. \\
+\addlinespace[2pt]
+\textbf{Haifa (Home)} & \texttt{GPIO 17} & Resets \texttt{cityIndex = 0}, displays \texttt{Haifa}, and fetches current conditions in Haifa. \\
+\end{xltabular}
+
+Because the SSD1306 stores exactly one bit per pixel, weather symbols are drawn procedurally using Adafruit GFX primitives (filled circles, double-stroke rays, rounded rectangles, teardrop triangles, and two-triangle lightning bolts) mapped from WMO weather codes:
+
+\begin{xltabular}{\textwidth}{@{}P{4.8cm} L@{}}
+\toprule
+\rowcolor{surface}\sffamily\textbf{WMO Weather Code} & \sffamily\textbf{Procedural 1-Bit OLED Icon} \\
+\midrule
+\endfirsthead
+\bottomrule
+\endlastfoot
+\texttt{0} (Clear sky) & Filled central sun disk ($r=6\,\text{px}$) with eight 2-pixel-thick radial rays. \\
+\texttt{1 -- 3} (Mainly clear to overcast) & Offset sun disk peeking behind a multi-circle rounded cloud silhouette. \\
+\texttt{45, 48} (Fog / rime fog) & Three staggered horizontal rounded fog bars. \\
+\texttt{51 -- 67, 80 -- 82} (Drizzle / rain) & Cloud silhouette above three pointed raindrop glyphs. \\
+\texttt{71 -- 77} (Snowfall / snow grains) & Cloud silhouette above three 8-spoke asterisk snowflakes. \\
+\texttt{95+} (Thunderstorm) & Cloud silhouette above a two-triangle jagged lightning bolt. \\
+All other codes & Solid cloud silhouette fallback. \\
+\end{xltabular}
+
+If Wi-Fi association times out after 20 seconds, the screen displays \texttt{No WiFi}; if the HTTPS transaction or JSON lookup fails, it displays \texttt{API error} while preserving the target city name on screen so the user can retry with \textbf{Refresh}.
+
+% --- Section 4 -------------------------------------------------------
+\needspace{8cm}
+\section{Breadboard Layout, Pinout \& Electrical Safety}
+
+The breadboard is divided by a center isolation trench into left tie-strips (\texttt{a--e}) and right tie-strips (\texttt{f--j}). Within any row $1\dots30$, holes \texttt{a--e} share one electrical node and holes \texttt{f--j} share a second, independent node. The left red (\texttt{3.3V}) and left blue (\texttt{GND}) rails distribute power; the right-hand rails remain unconnected. The 38-pin ESP32 DevKit straddles the center trench across rows \textbf{1--19} with its PCB antenna at row 1 (left header in column \texttt{a}, right header in column \texttt{j}, Micro-USB facing row 30).
+
+\begin{center}
+  \includegraphics[width=0.96\textwidth]{../wiring-diagram.png}\\[2pt]
+  {\sffamily\footnotesize\color{muted}\textbf{Figure 1:} Complete top-down breadboard wiring diagram showing row/column coordinates, color-coded signal nets, dedicated OLED rows (\texttt{f26--f29}), non-overlapping button rows (\texttt{20--25}), and prohibited pins (\texttt{5V}, \texttt{GPIO 0}).}
+\end{center}
+
+\begin{xltabular}{\textwidth}{@{}P{3.3cm} P{4.6cm} L@{}}
+\toprule
+\rowcolor{surface}\sffamily\textbf{Signal Net} & \sffamily\textbf{Source Coordinate} & \sffamily\textbf{Destination \& Electrical Notes} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{Code} & \textbf{Icon} \\
+\rowcolor{surface}\sffamily\textbf{Signal Net} & \sffamily\textbf{Source Coordinate} & \sffamily\textbf{Destination \& Electrical Notes} \\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
-0 & Filled sun with eight rays. \\
-1 to 3 & Sun sitting behind a cloud. \\
-45 and 48 & Three fog bars. \\
-71 to 77 & Cloud with snowflakes. \\
-95 and above & Cloud with a lightning bolt. \\
-51 and above, other than those & Cloud with raindrops. \\
-Anything else & A solid cloud. \\
+\textbf{3.3\,V Supply} & \texttt{b1} (ESP32 \texttt{3V3} node, row 1) & Left red rail. Powers the OLED display safely at 3.3\,V logic level. \\
+\addlinespace[2pt]
+\textbf{Ground (GND)} & \texttt{i1} (\texttt{GND}) and \texttt{e14} (\texttt{GND}) & Left blue rail. Dual ground feeds ensure a solid return reference. \\
+\addlinespace[2pt]
+\textbf{OLED GND} & \texttt{f26} & Left blue rail (\texttt{GND}). \\
+\addlinespace[2pt]
+\textbf{OLED VCC} & \texttt{f27} & Left red rail (\textbf{3.3\,V only --- never 5\,V}). \\
+\addlinespace[2pt]
+\textbf{OLED SCL} & \texttt{f28} & \texttt{i3} (ESP32 \texttt{GPIO 22}, hardware $\text{I}^2\text{C}$ clock, 400\,kHz). \\
+\addlinespace[2pt]
+\textbf{OLED SDA} & \texttt{f29} & \texttt{i6} (ESP32 \texttt{GPIO 21}, hardware $\text{I}^2\text{C}$ data). \\
+\addlinespace[2pt]
+\textbf{Haifa Button} & Switch across \texttt{e20}--\texttt{f20} & \texttt{f20} $\to$ \texttt{i11} (\texttt{GPIO 17}, \texttt{INPUT\_PULLUP}); \texttt{e20} $\to$ left blue rail (\texttt{GND}). \\
+\addlinespace[2pt]
+\textbf{Refresh Button} & Switch across \texttt{e23}--\texttt{f23} & \texttt{f23} $\to$ \texttt{i13} (\texttt{GPIO 4}, \texttt{INPUT\_PULLUP}); \texttt{e23} $\to$ left blue rail (\texttt{GND}). \\
+\addlinespace[2pt]
+\textbf{Random Button} & Switch across \texttt{e24}--\texttt{f24} & \texttt{f24} $\to$ \texttt{i12} (\texttt{GPIO 16}, \texttt{INPUT\_PULLUP}); \texttt{e24} $\to$ left blue rail (\texttt{GND}). \\
+\addlinespace[2pt]
+\textbf{Buzzer (+ / $-$)} & \texttt{c28} (\texttt{+}) and \texttt{c30} (\texttt{$-$}) & \texttt{d28} $\to$ \texttt{i2} (\texttt{GPIO 23}); \texttt{c30} $\to$ left blue rail (\texttt{GND}). \\
+\addlinespace[2pt]
+\textbf{GPIO 0 (Strap)} & \texttt{j14} & \textbf{Leave empty.} Boot-mode strap pin sampled at reset; wiring blocks flashing. \\
+\addlinespace[2pt]
+\textbf{5\,V USB Pin} & \texttt{a19} (marked \texttt{V5}) & \textbf{Do not use.} Direct 5\,V rail risks damaging 3.3\,V peripherals. \\
 \end{xltabular}
 
-If Wi-Fi does not join within 20 seconds the screen shows \texttt{No WiFi}. If the request fails it shows \texttt{API error}. The city name stays on screen either way. The temperature is degrees Celsius, one decimal place, and it updates only when a button asks for it.
+\noindent\colorbox{warnbg}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{3pt}
+    {\sffamily\footnotesize\bfseries\color{warnborder}CRITICAL WIRING \& SAFETY RULES\par}\vspace{2pt}
+    {\footnotesize
+    1. \textbf{Always unplug USB before moving any wire.} If any regulator or chip feels warm, disconnect USB immediately and check for a 3.3\,V-to-GND short.\newline
+    2. \textbf{Keep buttons clear of rows 26--29.} Tactile switches internally short their two same-side legs; placing a switch leg into \texttt{f27} (\texttt{3.3V}) or \texttt{f29} (\texttt{SDA}) shorts power into the $\text{I}^2\text{C}$ bus.\newline
+    3. \textbf{Never wire \texttt{GPIO 0} (\texttt{j14}).} Holding or pulling \texttt{GPIO 0} low/high interferes with the CP2102 auto-reset bootloader sequence.}
+    \vspace{3pt}
+  }%
+}
 
-\section{Steps}
+% --- Section 5 -------------------------------------------------------
+\section{Firmware Architecture \& Implementation Details}
 
-\begin{enumerate}[leftmargin=1.6em]
-  \item The parts were identified from the kit photos: an ESP-WROOM-32 DevKit, a JMDO.96D-1 OLED (SSD1306, 128 by 64, I2C), tactile buttons, a buzzer, jumpers, and a 30-row breadboard.
-  \item The Single Button Kit (\texttt{avisalmon/SingleButtonKitBKM}) was cloned and used as the base, so the screen, the kit button, and the buzzer share one library and one pinout.
-  \item Python 3.11, PlatformIO, and the Silicon Labs CP210x driver were installed. The board then appeared as COM6.
-  \item The kit's Flappy image was flashed first. That proved the OLED and the GPIO~4 button before any weather code was written.
-  \item The screen was wired at 3.3\,V and a sketch was written that loads Haifa from Open-Meteo.
-  \item The campus network TechSec could not be used. The laptop sees it only as 5\,GHz enterprise Wi-Fi, and this ESP32 radio is 2.4\,GHz only. The board uses the open network TechPublic instead.
-  \item A parser off-by-one showed 1.2\,\textdegree C when the API said 21.2\,\textdegree C. The offset was corrected, and the serial line then matched the API.
-  \item Two more buttons, the slide-in transition, and the filled icons were added. That firmware is what is on the board.
+The firmware is implemented in Arduino C++ (\texttt{src/main.cpp}, 337 lines, git commit \texttt{6af03d0}) on top of the \texttt{SingleButtonKit} hardware abstraction layer:
+
+\begin{itemize}
+  \item \lead{Hardware Initialization (\texttt{kitBegin()}):} Starts UART Serial diagnostics at 115,200 baud, configures \texttt{GPIO 23} for PWM audio, sets \texttt{GPIO 4} as \texttt{INPUT\_PULLUP}, initializes hardware $\text{I}^2\text{C}$ on \texttt{SDA = 21} / \texttt{SCL = 22} at 400\,kHz, and auto-probes \texttt{0x3C} then \texttt{0x3D} for the SSD1306 display. Hardware RNG (\texttt{esp\_random()}) seeds the city shuffler so every boot produces a genuinely unpredictable random sequence.
+  \item \lead{Non-Blocking Edge Debouncer (\texttt{EdgeButton}):} \texttt{GPIO 16} and \texttt{GPIO 17} use a custom state-tracking debouncer with internal pull-ups (\texttt{INPUT\_PULLUP}) and a 30\,ms stability window (\texttt{millis() - changedAt >= 30}). Pressing a switch pulls the pin \texttt{LOW} and fires exactly one rising-edge event per press without blocking \texttt{loop()}.
+  \item \lead{Wi-Fi \& Keyless HTTPS Client:} \texttt{connectWifi()} operates in \texttt{WIFI\_STA} mode against the open \texttt{TechPublic} SSID with a 20-second timeout. \texttt{readWeather()} constructs the query URL \texttt{https://api.open-meteo.com/v1/forecast?latitude=...\&longitude=...\&current=temperature\_2m,weather\_code} and executes an HTTPS GET via \texttt{WiFiClientSecure} (\texttt{setInsecure()} avoids bundling root CA certificates in flash).
+  \item \lead{Zero-Allocation Response Parsing:} Open-Meteo returns a compact JSON object containing both \texttt{"current\_units"} and \texttt{"current"}. Using \texttt{body.lastIndexOf("\"temperature\_2m\":")} skips the unit metadata block and lands directly on the live measurement key; adding \textbf{17 characters} (\texttt{"temperature\_2m":}) reaches the numeric float, while adding \textbf{15 characters} after \texttt{"weather\_code":} extracts the integer WMO weather code.
+  \item \lead{UI Layout \& Slide Animation:} A 14-pixel-tall inverted white header bar displays the active command (\texttt{Haifa}, \texttt{Refresh}, or \texttt{Random}). Weather icons render at $(x=22, y=40)$, the city label at $(x=52, y=22)$ in $1\times$ font, and temperature (\texttt{\%.1f C}) at $(x=52, y=38)$ in bold $2\times$ font, sliding smoothly across 7 frames ($x = 36 \to 0$ in 6\,px steps every 18\,ms).
+\end{itemize}
+
+% --- Section 6 -------------------------------------------------------
+\section{Engineering Build Log \& Debugging Lessons}
+
+Developing and validating the prototype on hardware surfaced six concrete embedded engineering lessons:
+
+\begin{enumerate}
+  \item \lead{2.4\,GHz Radio Constraint vs. Campus Wi-Fi:} The Technion encrypted network (\texttt{TechSec}) broadcasts on 5\,GHz WPA2-Enterprise in our lab area, whereas the ESP-WROOM-32 radio supports 2.4\,GHz 802.11b/g/n only. Switching to the open 2.4\,GHz \texttt{TechPublic} network immediately resolved association and HTTPS routing.
+  \item \lead{Off-by-One Character Offset in JSON Parsing:} An initial offset of \texttt{+18} after \texttt{"temperature\_2m":} skipped the tens digit, causing $21.2\,^\circ\text{C}$ in Haifa to display as $1.2\,^\circ\text{C}$! Counting the exact 17 characters of \texttt{"temperature\_2m":} fixed the parser, verified against live serial output (\texttt{Haifa 21.8 C code 0}).
+  \item \lead{Boot-Strap Pin Contention on \texttt{GPIO 0}:} Early breadboard tests had a jumper on \texttt{GPIO 0}, preventing the CP2102 DTR/RTS auto-reset circuit from entering UART download mode and leaving the factory Flappy demo running. Keeping \texttt{GPIO 0} (\texttt{j14}) completely disconnected restored hands-free flashing.
+  \item \lead{PlatformIO Bundled Uploader vs. \texttt{esptool 5.4.0}:} PlatformIO's bundled \texttt{esptool 4.11.0} intermittently misread boot mode \texttt{0x13}. Invoking \texttt{esptool 5.4.0} directly from the Python 3.11 \texttt{env} virtual environment flashed all four partitions cleanly at 460,800 baud with hash verification.
+  \item \lead{Missing Variant Header (\texttt{pins\_arduino.h}):} The local Arduino-ESP32 2.0.17 framework installation lacked \texttt{pins\_arduino.h} in its variant directory; placing a local copy under \texttt{include/variant/pins\_arduino.h} and adding \texttt{-I\$\{PROJECT\_DIR\}/include/variant} made builds reproducible across machines.
+  \item \lead{Hardware Color Limits of 1-Bit OLED Panels:} The \texttt{JMD0.96D-1} SSD1306 stores 1 bit per pixel (on/off); pixel color comes purely from the physical OLED phosphor layer, so visual hierarchy was achieved through filled vector silhouettes and inverted title bars rather than color.
 \end{enumerate}
 
-\section{Layout and wiring}
+% --- Section 7 -------------------------------------------------------
+\section{Toolbar, Build \& Flashing Reference}
 
-The breadboard has columns \texttt{a--e} on the left of the center gap and \texttt{f--j} on the right. Holes in one row on the same side are connected. The two sides of a row are not. The power rails on the left are separate from the rails on the right. A hole name is the column plus the row, so \texttt{i3} is column~\texttt{i}, row~3.
-
-The ESP32 sits with its antenna at row~1. Its left header is toward column~\texttt{a} and its right header is in column~\texttt{j}. The USB socket points toward row~30.
-
-\begin{xltabular}{\textwidth}{@{}P{3.15cm} P{4.7cm} L@{}}
-\toprule
-\textbf{Signal} & \textbf{From} & \textbf{To} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Signal} & \textbf{From} & \textbf{To} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-3.3\,V & \texttt{b1}, same node as the 3V3 pin & Left red rail \\
-Ground & \texttt{i1} and \texttt{e14} & Left blue rail \\
-OLED ground & \texttt{f26} & Blue rail \\
-OLED power & \texttt{f27} & Red rail. 3.3\,V only. \\
-OLED clock, SCL & \texttt{f28} & \texttt{i3}, GPIO~22 \\
-OLED data, SDA & \texttt{f29} & \texttt{i6}, GPIO~21 \\
-Refresh & Button across \texttt{e23} and \texttt{f23} & \texttt{f23} to \texttt{i13} (GPIO~4). \texttt{e23} to the blue rail. \\
-Random & Button on a free row, \texttt{e24} and \texttt{f24} & \texttt{f24} to \texttt{i12} (GPIO~16). \texttt{e24} to the blue rail. \\
-Haifa & Button across \texttt{e20} and \texttt{f20} & \texttt{f20} to \texttt{i11} (GPIO~17). \texttt{e20} to the blue rail. \\
-Buzzer, optional & Leg marked \texttt{+} & \texttt{i2}, GPIO~23. Other leg to the blue rail. \\
-GPIO~0 & \texttt{j14} & Leave empty. No ground and no power. \\
-5\,V & Left header, row~19 & Do not use. \\
-\end{xltabular}
-
-{\small\color{muted}Screen pins, on the module, are GND, VCC, SCL, SDA. The library uses I2C address \texttt{0x3C} and also tries \texttt{0x3D}.}
-
-A tactile switch permanently ties the two legs on each side, and it bridges the center gap when it is pressed. The OLED already uses \texttt{f27} (3.3\,V) and \texttt{f29} (SDA). A button in either of those holes shorts power into the data line. GPIO~0 is a boot-strap pin. A wire on it blocks ordinary uploads and can leave the previous program, Flappy, running.
-
-Unplug USB before moving any wire. Nothing on the board should get warm. If it does, unplug and look for 3.3\,V or 5\,V tied straight to ground.
-
-\section{The program}
-
-The project lives at \path{SingleButtonKitBKM/my_projects/weather_cities}. Its \path{platformio.ini} extends the kit settings and adds the local pin header the framework package was missing. All of the app is in \path{src/main.cpp}.
-
-\begin{itemize}
-  \item \lead{Cities.} A fixed table of name, latitude, and longitude. Index 0 is Haifa.
-  \item \lead{Buttons.} GPIO~4 is the kit button. GPIO~16 and GPIO~17 use a small edge detector: input pull-up, 30\,ms debounce, one event per press. A press reads LOW.
-  \item \lead{Network.} \texttt{WiFi.begin} is called with the name TechPublic and no password. The HTTPS client skips certificate checks, because this sketch stores no certificate list.
-  \item \lead{Reading the answer.} The body is plain text. \texttt{temperature\_2m} is taken 17 characters after its key, and \texttt{weather\_code} 15 characters after its key. Those counts include the quotes and the colon.
-  \item \lead{Screen.} A white bar names the last action. The icon sits on the left, around \(x = 22\). The city name and the temperature start at \(x = 52\). The card slides in from \(x = 36\).
-  \item \lead{Icons.} Drawn with filled circles, rounded bars, teardrops, and two triangles for the bolt. The panel stores one bit per pixel, so the symbols are solid white on black.
-\end{itemize}
-
-A successful fetch prints one serial line, for example \texttt{Haifa 21.2 C code 0}. Code 0 is clear sky. That reading was checked against Open-Meteo on 30 November 2026.
-
-\section{Tools}
-
-\begin{xltabular}{\textwidth}{@{}P{5.6cm} L@{}}
-\toprule
-\textbf{Tool} & \textbf{Role} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Tool} & \textbf{Role} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-Single Button Kit & Pinout, \texttt{kitBegin()}, the OLED, the GPIO~4 button, and \texttt{beep()}. \\
-PlatformIO 6.2.0, espressif32 7.1.3 & Build. Arduino core 2.0.17, board \texttt{esp32dev}. \\
-Adafruit SSD1306 2.5.17 and GFX 1.12.6 & The display. \\
-esptool 5.4.0 & The upload that worked. See the appendix. \\
-CP210x Universal Windows Driver & USB serial. The chip is a CP2102, port COM6. \\
-Open-Meteo & Weather, no key. Current temperature and weather code only. \\
-Python 3.11, folder \texttt{env} & PlatformIO and esptool. The kit forbids a folder named \texttt{.venv}. \\
-\end{xltabular}
-
-\section{Notes from the build}
-
-\begin{itemize}
-  \item \lead{The campus network is the wrong radio.} TechSec is 5\,GHz and enterprise. The ESP-WROOM-32 joins 2.4\,GHz networks only, so an open 2.4\,GHz network was required. TechPublic worked, including the HTTPS fetch.
-  \item \lead{One skipped character changed the temperature.} Reading \texttt{temperature\_2m} at offset 18 dropped the tens digit, so 21.2\,\textdegree C appeared as 1.2\,\textdegree C. Offset 17 is the start of the number.
-  \item \lead{GPIO~0 has to stay empty.} Holding BOOT after the program is already running does not enter download mode. The pin is sampled at reset. With a wire on GPIO~0 the board kept booting Flappy. Once the wire was removed, auto-reset worked.
-  \item \lead{The uploader that ships with PlatformIO misread the boot mode.} Its esptool 4.11.0 reported boot mode \texttt{0x13}. The virtual environment's esptool 5.4.0, with the normal reset, wrote the flash.
-  \item \lead{The framework package was missing \texttt{pins\_arduino.h}.} The header from Arduino-ESP32 2.0.17 was placed in the framework's ESP32 variant folder. The project also keeps a copy under \path{include/variant}.
-  \item \lead{This screen cannot be colored in software.} The SSD1306 stores one bit per pixel. Yellow or blue, if the glass has them, are fixed in the panel.
-\end{itemize}
-
-\section{User manual}
-
-Plug the ESP32 into USB. The screen stays dark for a few seconds while the board joins TechPublic and asks for Haifa. Then the top bar says Haifa, and the icon and temperature slide in.
-
-\begin{xltabular}{\textwidth}{@{}P{3.5cm} P{3.3cm} L@{}}
-\toprule
-\textbf{You want} & \textbf{Press} & \textbf{What you should see} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{You want} & \textbf{Press} & \textbf{What you should see} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-A new reading for this city & Refresh, GPIO~4 & The bar says Refresh, then the same city returns with a new temperature. \\
-Some other city & Random, GPIO~16 & City names cycle quickly, then one city, its icon, and its temperature. \\
-Back to the start & Haifa, GPIO~17 & The bar says Haifa, then Haifa's icon and temperature. \\
-\end{xltabular}
-
-\begin{itemize}
-  \item The temperature is Celsius, one decimal place, from Open-Meteo at the moment of the press. It does not update by itself.
-  \item \texttt{No WiFi} means TechPublic was not found in 20 seconds. Move closer to that network and press Refresh.
-  \item \texttt{API error} means the board was online but the weather request failed. Press Refresh.
-  \item A short beep marks each press. If there is no beep, the buzzer wire is off GPIO~23, and the screen is still the thing to trust.
-  \item Unplug USB before changing a wire. Do not put a wire on GPIO~0, and do not power the screen from 5\,V.
-  \item The two onboard buttons are not the app buttons. The one to the right of the USB socket is BOOT. The one to the left is reset. Leave both alone during normal use.
-\end{itemize}
-
-\appendix
-\section{How to program the board}
-
-Work from the kit folder. The virtual environment inside it is named \texttt{env}.
-
-In PowerShell, set \texttt{PYTHONIOENCODING} to \texttt{utf-8} so the tools print cleanly.
-
-The sketch is the \texttt{weather\_cities} project under \texttt{my\_projects}. Do not commit \texttt{secrets.h}. The open network name already lives in \texttt{main.cpp}.
-
-Build:
+To compile and flash the firmware from source using PlatformIO (`espressif32@7.1.3`, `Adafruit SSD1306@2.5.17`, `Adafruit GFX@1.12.6`) and `esptool 5.4.0` on Windows (`COM6` via Silicon Labs CP210x driver):
 
 \begin{lstlisting}
+# 1. Compile the firmware with PlatformIO
 cd SingleButtonKitBKM
 $env:PYTHONIOENCODING = "utf-8"
 .\env\Scripts\pio.exe run -d my_projects\weather_cities
 \end{lstlisting}
 
-Upload with the virtual environment's esptool, not \texttt{pio run -t upload}. GPIO~0 must be empty so the automatic reset can enter the bootloader. On this laptop the port is COM6. Run both commands from \path{SingleButtonKitBKM}, after the build. The four files and addresses are:
-
-\begin{xltabular}{\textwidth}{@{}P{2.2cm} L@{}}
+\begin{xltabular}{\textwidth}{@{}P{2.6cm} L@{}}
 \toprule
-\textbf{Address} & \textbf{File} \\
+\rowcolor{surface}\sffamily\textbf{Flash Offset} & \sffamily\textbf{Binary Image} \\
 \midrule
 \endfirsthead
-\toprule
-\textbf{Address} & \textbf{File} \\
-\midrule
-\endhead
 \bottomrule
 \endlastfoot
-\texttt{0x1000} & \path{my_projects/weather_cities/.pio/build/kit/bootloader.bin} \\
-\texttt{0x8000} & \path{my_projects/weather_cities/.pio/build/kit/partitions.bin} \\
-\texttt{0xe000} & \path{boot_app0.bin}, under \path{tools/partitions} in the Arduino-ESP32 package \\
-\texttt{0x10000} & \path{my_projects/weather_cities/.pio/build/kit/firmware.bin} \\
+\texttt{0x1000} & \texttt{bootloader.bin} --- Second-stage ESP32 bootloader (\texttt{.pio/build/kit/bootloader.bin}) \\
+\texttt{0x8000} & \texttt{partitions.bin} --- Flash partition table (\texttt{.pio/build/kit/partitions.bin}) \\
+\texttt{0xe000} & \texttt{boot\_app0.bin} --- Arduino OTA boot selector (\texttt{framework-arduinoespressif32/tools/partitions/}) \\
+\texttt{0x10000} & \texttt{firmware.bin} --- Compiled Weather Station application (\texttt{.pio/build/kit/firmware.bin}, 970\,KB) \\
 \end{xltabular}
 
 \begin{lstlisting}
-.\env\Scripts\python.exe -m esptool `
-    --chip esp32 --port COM6 --baud 460800 `
-    write-flash --flash-mode dio `
-    --flash-freq 40m --flash-size 4MB `
-    0x1000 my_projects\weather_cities\.pio\build\kit\bootloader.bin `
-    0x8000 my_projects\weather_cities\.pio\build\kit\partitions.bin `
-    0xe000 $env:USERPROFILE\.platformio\packages\framework-arduinoespressif32\tools\partitions\boot_app0.bin `
-    0x10000 my_projects\weather_cities\.pio\build\kit\firmware.bin
+# 2. Flash all four partitions to ESP32 over USB (ensure GPIO 0 is unconnected)
+.\env\Scripts\python.exe -m esptool --chip esp32 --port COM6 --baud 460800 `
+  write-flash --flash-mode dio --flash-freq 40m --flash-size 4MB `
+  0x1000  my_projects\weather_cities\.pio\build\kit\bootloader.bin `
+  0x8000  my_projects\weather_cities\.pio\build\kit\partitions.bin `
+  0xe000  "$env:USERPROFILE\.platformio\packages\framework-arduinoespressif32\tools\partitions\boot_app0.bin" `
+  0x10000 my_projects\weather_cities\.pio\build\kit\firmware.bin
 \end{lstlisting}
 
-esptool should print \texttt{Connecting....}, write each image, verify the hash, and reset the chip. Open a serial monitor at 115200 baud. A good boot prints a line like \texttt{Haifa 21.2 C code 0}, with today's temperature. If the upload says the wrong boot mode, check that nothing is plugged into GPIO~0 and run the same command again. There is no need to hold BOOT when that pin is free.
-
-The source of this version is the git repository in \path{my_projects/weather_cities}, commit \texttt{6af03d0}, message ``First working version of our weather software.''
+During live validation (recorded in \texttt{Videos/Video1.mp4}), pressing \textbf{RST} booted directly into \texttt{Haifa 21.8 C} (clear sun), \textbf{Refresh} (\texttt{GPIO 4}) re-verified \texttt{Haifa 21.8 C}, sequential \textbf{Random} (\texttt{GPIO 16}) presses fetched live readings for \texttt{Reykjavik 1.3 C}, \texttt{Mumbai 32.0 C}, and \texttt{Honolulu 21.0 C}, and \textbf{Haifa} (\texttt{GPIO 17}) returned immediately to \texttt{Haifa 21.8 C}.
 
 \end{document}

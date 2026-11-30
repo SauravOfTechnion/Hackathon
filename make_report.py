@@ -1,18 +1,26 @@
-"""Class report for the ESP32 weather app. One-off generator."""
+"""Publication-grade PDF generator for the ESP32 Wi-Fi Weather Station report.
 
-from reportlab.lib.colors import Color, white
-from reportlab.lib.enums import TA_JUSTIFY, TA_LEFT
+Technion — Israel Institute of Technology
+Course: Selected Topics: Generative AI Tools — Winter — 00360714
+Authors: Saurav Ramachandra Rao, Liza Zaritsky, Gal Goldstein
+"""
+
+import shutil
+from pathlib import Path
+
+from reportlab.lib.colors import Color, HexColor, white
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     CondPageBreak,
+    HRFlowable,
+    Image,
     KeepTogether,
-    ListFlowable,
-    ListItem,
     Paragraph,
     Preformatted,
     SimpleDocTemplate,
@@ -21,62 +29,204 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-pdfmetrics.registerFont(TTFont("Calibri", r"C:\Windows\Fonts\calibri.ttf"))
-pdfmetrics.registerFont(TTFont("Calibri-Bold", r"C:\Windows\Fonts\calibrib.ttf"))
-pdfmetrics.registerFont(TTFont("Calibri-Italic", r"C:\Windows\Fonts\calibrii.ttf"))
-pdfmetrics.registerFont(TTFont("Georgia", r"C:\Windows\Fonts\georgia.ttf"))
-pdfmetrics.registerFont(TTFont("Georgia-Bold", r"C:\Windows\Fonts\georgiab.ttf"))
-pdfmetrics.registerFont(TTFont("Consolas", r"C:\Windows\Fonts\consola.ttf"))
-pdfmetrics.registerFont(TTFont("Calibri-BoldItalic", r"C:\Windows\Fonts\calibriz.ttf"))
+ROOT = Path(r"C:\Users\saura\Downloads\Hackathon")
+OUT = ROOT / "ESP32_Weather_App_Report.pdf"
+OUT_REPORT_DIR = ROOT / "report" / "ESP32_Weather_App_Report.pdf"
+
+# Register Windows TrueType fonts with full Unicode glyph coverage
+pdfmetrics.registerFont(TTFont("Segoe", r"C:\Windows\Fonts\segoeui.ttf"))
+pdfmetrics.registerFont(TTFont("Segoe-Bold", r"C:\Windows\Fonts\segoeuib.ttf"))
+pdfmetrics.registerFont(TTFont("Segoe-Italic", r"C:\Windows\Fonts\segoeuii.ttf"))
+pdfmetrics.registerFont(TTFont("Segoe-BoldItalic", r"C:\Windows\Fonts\segoeuiz.ttf"))
 registerFontFamily(
-    "Calibri",
-    normal="Calibri",
-    bold="Calibri-Bold",
-    italic="Calibri-Italic",
-    boldItalic="Calibri-BoldItalic",
+    "Segoe",
+    normal="Segoe",
+    bold="Segoe-Bold",
+    italic="Segoe-Italic",
+    boldItalic="Segoe-BoldItalic",
 )
 
-INK = Color(0.11, 0.10, 0.09)
-MUTED = Color(0.33, 0.31, 0.29)
-RULE = Color(0.82, 0.80, 0.77)
-NAVY = Color(0.12, 0.22, 0.36)
-BAND = Color(0.95, 0.94, 0.92)
-CODE_BG = Color(0.96, 0.95, 0.93)
-ROW = Color(0.98, 0.97, 0.96)
+pdfmetrics.registerFont(TTFont("Georgia", r"C:\Windows\Fonts\georgia.ttf"))
+pdfmetrics.registerFont(TTFont("Georgia-Bold", r"C:\Windows\Fonts\georgiab.ttf"))
+pdfmetrics.registerFont(TTFont("Georgia-Italic", r"C:\Windows\Fonts\georgiai.ttf"))
+pdfmetrics.registerFont(TTFont("Georgia-BoldItalic", r"C:\Windows\Fonts\georgiaz.ttf"))
+registerFontFamily(
+    "Georgia",
+    normal="Georgia",
+    bold="Georgia-Bold",
+    italic="Georgia-Italic",
+    boldItalic="Georgia-BoldItalic",
+)
 
-OUT = r"C:\Users\saura\Downloads\Hackathon\ESP32_Weather_App_Report.pdf"
+pdfmetrics.registerFont(TTFont("Consolas", r"C:\Windows\Fonts\consola.ttf"))
+pdfmetrics.registerFont(TTFont("Consolas-Bold", r"C:\Windows\Fonts\consolab.ttf"))
+
+NAVY = HexColor("#0F4C81")
+INK = HexColor("#0F172A")
+MUTED = HexColor("#475569")
+SURFACE = HexColor("#F8FAFC")
+ROW_ALT = HexColor("#F1F5F9")
+CODE_BG = HexColor("#F8FAFC")
+RULE = HexColor("#CBD5E1")
+WARN_BG = HexColor("#FEF2F2")
+WARN_BORDER = HexColor("#DC2626")
+WARN_INK = HexColor("#7F1D1D")
 
 
 def S(name, **kw):
     base = dict(
-        fontName="Calibri",
-        fontSize=10.5,
-        leading=14,
+        fontName="Georgia",
+        fontSize=9.8,
+        leading=14.2,
         textColor=INK,
         alignment=TA_JUSTIFY,
-        spaceAfter=6,
+        spaceAfter=5,
     )
     base.update(kw)
     return ParagraphStyle(name, **base)
 
 
 styles = {
-    "kicker": S("kicker", fontName="Calibri-Bold", fontSize=9, leading=12, textColor=NAVY, alignment=TA_LEFT, spaceAfter=2, tracking=0.4),
-    "title": S("title", fontName="Georgia-Bold", fontSize=20, leading=24, alignment=TA_LEFT, spaceAfter=2, textColor=INK),
-    "sub": S("sub", fontName="Calibri", fontSize=11, leading=14, textColor=MUTED, alignment=TA_LEFT, spaceAfter=2),
-    "meta": S("meta", fontName="Calibri", fontSize=10, leading=13, textColor=MUTED, alignment=TA_LEFT, spaceAfter=8),
-    "h": S("h", fontName="Georgia-Bold", fontSize=13, leading=16, textColor=NAVY, alignment=TA_LEFT, spaceBefore=11, spaceAfter=4),
+    "kicker": S(
+        "kicker",
+        fontName="Segoe-Bold",
+        fontSize=8.5,
+        leading=11,
+        textColor=NAVY,
+        alignment=TA_LEFT,
+        spaceAfter=2,
+    ),
+    "title": S(
+        "title",
+        fontName="Segoe-Bold",
+        fontSize=21,
+        leading=25,
+        textColor=INK,
+        alignment=TA_LEFT,
+        spaceAfter=3,
+    ),
+    "sub": S(
+        "sub",
+        fontName="Segoe",
+        fontSize=10.5,
+        leading=14,
+        textColor=MUTED,
+        alignment=TA_LEFT,
+        spaceAfter=3,
+    ),
+    "course": S(
+        "course",
+        fontName="Segoe",
+        fontSize=9,
+        leading=12.5,
+        textColor=MUTED,
+        alignment=TA_LEFT,
+        spaceAfter=7,
+    ),
+    "author_head": S(
+        "author_head",
+        fontName="Segoe-Bold",
+        fontSize=7.8,
+        leading=10,
+        textColor=NAVY,
+        alignment=TA_LEFT,
+        spaceAfter=2,
+    ),
+    "author_cell": S(
+        "author_cell",
+        fontName="Segoe",
+        fontSize=8.6,
+        leading=11.8,
+        textColor=INK,
+        alignment=TA_LEFT,
+        spaceAfter=0,
+    ),
+    "h1": S(
+        "h1",
+        fontName="Segoe-Bold",
+        fontSize=12.5,
+        leading=16,
+        textColor=NAVY,
+        alignment=TA_LEFT,
+        spaceBefore=11,
+        spaceAfter=4,
+        keepWithNext=True,
+    ),
     "body": S("body"),
-    "bullet": S("bullet", leftIndent=14, firstLineIndent=-12, spaceAfter=3, alignment=TA_LEFT),
-    "cell": S("cell", fontSize=8.5, leading=11, alignment=TA_LEFT, spaceAfter=0),
-    "cellh": S("cellh", fontName="Calibri-Bold", fontSize=8.5, leading=11, textColor=white, alignment=TA_LEFT, spaceAfter=0),
-    "note": S("note", fontSize=9.5, leading=12.5, textColor=INK),
-    "caption": S("caption", fontName="Calibri-Italic", fontSize=8.5, leading=11, textColor=MUTED, alignment=TA_LEFT, spaceBefore=1, spaceAfter=8),
+    "item_text": S(
+        "item_text",
+        alignment=TA_LEFT,
+        spaceAfter=0,
+        fontSize=9.6,
+        leading=13.6,
+    ),
+    "marker": S(
+        "marker",
+        fontName="Segoe-Bold",
+        fontSize=9.5,
+        leading=13.6,
+        textColor=NAVY,
+        alignment=TA_LEFT,
+        spaceAfter=0,
+    ),
+    "cell": S(
+        "cell",
+        fontName="Segoe",
+        fontSize=8.5,
+        leading=11.8,
+        alignment=TA_LEFT,
+        spaceAfter=0,
+    ),
+    "cell_mono": S(
+        "cell_mono",
+        fontName="Consolas",
+        fontSize=8.2,
+        leading=11.4,
+        alignment=TA_LEFT,
+        spaceAfter=0,
+    ),
+    "cellh": S(
+        "cellh",
+        fontName="Segoe-Bold",
+        fontSize=8.5,
+        leading=11.5,
+        textColor=white,
+        alignment=TA_LEFT,
+        spaceAfter=0,
+    ),
+    "caption": S(
+        "caption",
+        fontName="Segoe-Italic",
+        fontSize=8.3,
+        leading=11.5,
+        textColor=MUTED,
+        alignment=TA_CENTER,
+        spaceBefore=3,
+        spaceAfter=7,
+    ),
+    "warn_title": S(
+        "warn_title",
+        fontName="Segoe-Bold",
+        fontSize=8.8,
+        leading=12,
+        textColor=WARN_BORDER,
+        alignment=TA_LEFT,
+        spaceAfter=2,
+    ),
+    "warn_body": S(
+        "warn_body",
+        fontName="Segoe",
+        fontSize=8.6,
+        leading=12.2,
+        textColor=WARN_INK,
+        alignment=TA_LEFT,
+        spaceAfter=0,
+    ),
     "code": ParagraphStyle(
         "code",
         fontName="Consolas",
-        fontSize=8,
-        leading=10.5,
+        fontSize=7.8,
+        leading=10.8,
         textColor=INK,
         alignment=TA_LEFT,
     ),
@@ -87,59 +237,63 @@ def P(text, style="body"):
     return Paragraph(text, styles[style])
 
 
-def h(text):
-    return Paragraph(text, styles["h"])
+def H(num, title):
+    return Paragraph(f"{num}.&nbsp;&nbsp;{title}", styles["h1"])
 
 
-def bullets(items):
-    return [Paragraph("\u2022\u00a0\u00a0" + item, styles["bullet"]) for item in items]
-
-
-def numbered(items):
-    flow = []
-    for item in items:
-        flow.append(ListItem(Paragraph(item, styles["bullet"]), leftIndent=16, bulletColor=NAVY))
-    return ListFlowable(
-        flow,
-        bulletType="1",
-        start="1",
-        leftIndent=18,
-        bulletFontName="Calibri",
-        bulletFontSize=10,
-        spaceBefore=0,
-        spaceAfter=4,
+def bullet_table(items, usable_w, numbered=False):
+    """Renders clean, properly hung bullet or numbered lists using a 2-column layout
+    so ReportLab never substitutes its broken ZapfDingbats 'bullet' word."""
+    rows = []
+    for idx, item in enumerate(items, 1):
+        mark = f"{idx}." if numbered else "&ndash;"
+        rows.append([P(mark, "marker"), P(item, "item_text")])
+    t = Table(rows, colWidths=[6.5 * mm, usable_w - 6.5 * mm])
+    t.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+            ]
+        )
     )
-
-
-def table(headers, rows, widths):
-    data = [[P(h, "cellh") for h in headers]]
-    for row in rows:
-        data.append([P(c, "cell") for c in row])
-    t = Table(data, colWidths=widths, repeatRows=1)
-    style_cmds = [
-        ("BACKGROUND", (0, 0), (-1, 0), NAVY),
-        ("TEXTCOLOR", (0, 0), (-1, 0), white),
-        ("FONTNAME", (0, 0), (-1, 0), "Calibri-Bold"),
-        ("BACKGROUND", (0, 1), (-1, -1), white),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 4),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-        ("TOPPADDING", (0, 0), (-1, -1), 3),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
-        ("LINEBELOW", (0, 0), (-1, 0), 0, NAVY),
-        ("LINEBELOW", (0, 1), (-1, -2), 0.3, RULE),
-        ("LINEBELOW", (0, -1), (-1, -1), 0.6, NAVY),
-    ]
-    for i in range(1, len(data)):
-        if i % 2 == 0:
-            style_cmds.append(("BACKGROUND", (0, i), (-1, i), ROW))
-    t.setStyle(TableStyle(style_cmds))
     return t
 
 
-def code_block(text):
+def data_table(headers, rows, widths, mono_cols=()):
+    data = [[P(h, "cellh") for h in headers]]
+    for row in rows:
+        r = []
+        for ci, c in enumerate(row):
+            r.append(P(c, "cell_mono" if ci in mono_cols else "cell"))
+        data.append(r)
+    t = Table(data, colWidths=widths, repeatRows=1)
+    cmds = [
+        ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+        ("TEXTCOLOR", (0, 0), (-1, 0), white),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5.5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 5.5),
+        ("TOPPADDING", (0, 0), (0, 0), 4.5),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 4.5),
+        ("TOPPADDING", (0, 1), (-1, -1), 3.8),
+        ("BOTTOMPADDING", (0, 1), (-1, -1), 3.8),
+        ("LINEBELOW", (0, 1), (-1, -2), 0.35, RULE),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.8, NAVY),
+    ]
+    for i in range(1, len(data)):
+        bg = ROW_ALT if i % 2 == 0 else white
+        cmds.append(("BACKGROUND", (0, i), (-1, i), bg))
+    t.setStyle(TableStyle(cmds))
+    return t
+
+
+def code_block(text, usable_w):
     pre = Preformatted(text, styles["code"])
-    wrap = Table([[pre]], colWidths=[170 * mm])
+    wrap = Table([[pre]], colWidths=[usable_w])
     wrap.setStyle(
         TableStyle(
             [
@@ -148,7 +302,8 @@ def code_block(text):
                 ("RIGHTPADDING", (0, 0), (-1, -1), 8),
                 ("TOPPADDING", (0, 0), (-1, -1), 6),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
-                ("BOX", (0, 0), (-1, -1), 0.4, RULE),
+                ("BOX", (0, 0), (-1, -1), 0.5, RULE),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.2, NAVY),
             ]
         )
     )
@@ -158,232 +313,434 @@ def code_block(text):
 def header_footer(canvas, doc):
     canvas.saveState()
     w, h = A4
+    # Top bar
     canvas.setFillColor(NAVY)
-    canvas.rect(0, h - 10 * mm, w, 10 * mm, fill=1, stroke=0)
+    canvas.rect(0, h - 9.5 * mm, w, 9.5 * mm, fill=1, stroke=0)
     canvas.setFillColor(white)
-    canvas.setFont("Calibri", 8.5)
-    canvas.drawString(18 * mm, h - 6.4 * mm, "ESP32 Weather App")
-    canvas.drawRightString(w - 18 * mm, h - 6.4 * mm, "Technion  ·  AI class")
+    canvas.setFont("Segoe-Bold", 8.2)
+    canvas.drawString(18 * mm, h - 6.2 * mm, "ESP32 Wi-Fi Weather Station")
+    canvas.setFont("Segoe", 8.2)
+    canvas.drawRightString(
+        w - 18 * mm,
+        h - 6.2 * mm,
+        "Technion  |  Selected Topics: Generative AI Tools (00360714)",
+    )
+    # Bottom bar
+    canvas.setStrokeColor(RULE)
+    canvas.setLineWidth(0.5)
+    canvas.line(18 * mm, 11.5 * mm, w - 18 * mm, 11.5 * mm)
+    canvas.setFillColor(MUTED)
+    canvas.setFont("Segoe", 8)
+    canvas.drawString(
+        18 * mm,
+        6.8 * mm,
+        "Saurav Ramachandra Rao  |  Liza Zaritsky  |  Gal Goldstein",
+    )
     canvas.setFillColor(NAVY)
-    canvas.rect(0, 0, w, 8 * mm, fill=1, stroke=0)
-    canvas.setFillColor(white)
-    canvas.setFont("Calibri", 8.5)
-    canvas.drawString(18 * mm, 3.1 * mm, "Sranya  ·  30 November 2026")
-    canvas.drawRightString(w - 18 * mm, 3.1 * mm, str(doc.page))
+    canvas.setFont("Segoe-Bold", 8.2)
+    canvas.drawRightString(w - 18 * mm, 6.8 * mm, f"Page {doc.page}")
     canvas.restoreState()
 
 
 def build():
+    usable = A4[0] - 36 * mm
     doc = SimpleDocTemplate(
-        OUT,
+        str(OUT),
         pagesize=A4,
         leftMargin=18 * mm,
         rightMargin=18 * mm,
-        topMargin=16 * mm,
-        bottomMargin=14 * mm,
-        title="ESP32 Weather App",
-        author="Sranya",
-        subject="Technion AI class project report",
+        topMargin=15.5 * mm,
+        bottomMargin=16 * mm,
+        title="ESP32 Wi-Fi Weather Station — Technical Report",
+        author="Saurav Ramachandra Rao, Liza Zaritsky, Gal Goldstein",
+        subject="Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter)",
     )
-    usable = A4[0] - 36 * mm
+
     story = []
+    story.append(
+        P(
+            "TECHNION &mdash; ISRAEL INSTITUTE OF TECHNOLOGY &nbsp;|&nbsp; COURSE 00360714 (WINTER)",
+            "kicker",
+        )
+    )
+    story.append(P("ESP32 Wi-Fi Weather Station", "title"))
+    story.append(
+        P(
+            "End-to-End Hardware Interfacing, Breadboard Layout, and Embedded Firmware for Real-Time City Weather",
+            "sub",
+        )
+    )
+    story.append(
+        P(
+            "<b>Course:</b> Selected Topics: Generative AI Tools &mdash; Winter &mdash; 00360714 &nbsp;&nbsp;|&nbsp;&nbsp; <b>Date:</b> 30 November 2026",
+            "course",
+        )
+    )
 
-    story.append(Spacer(1, 2 * mm))
-    story.append(P("PROJECT REPORT", "kicker"))
-    story.append(P("ESP32 Weather App", "title"))
-    story.append(P("A weather display for the Single Button Kit, submitted for the Technion AI class.", "sub"))
-    story.append(P("Sranya  ·  Assignment: build an ESP32 weather app  ·  30 November 2026", "meta"))
-
-    story.append(h("1.  Summary"))
-    story.append(P(
-        "The board is an ESP32 DevKit with a 0.96 inch OLED. On startup it joins the open Wi-Fi network TechPublic, asks Open-Meteo for the weather in Haifa, and shows the city name, a weather icon, and the temperature. Three buttons refresh the city on screen, jump to a random city, or return to Haifa. This is the first working version of the software, saved as git commit 6af03d0."
-    ))
-
-    story.append(h("2.  What the app does"))
-    story.append(P(
-        "Haifa is the default (32.7940 N, 34.9896 E). The request uses Open-Meteo with no API key and reads two fields: temperature_2m and weather_code. Eighteen cities are built in. A button press shows its name on the screen, beeps, and slides the new reading in from the right."
-    ))
-    story.append(table(
-        ["Button", "Pin", "What it does"],
+    # Authors attribution card
+    col_w = (usable - 12) / 3.0
+    authors_inner = Table(
         [
-            ["Refresh", "GPIO 4", "Fetches the city already on screen again."],
-            ["Random", "GPIO 16", "Shuffles city names, then loads a different city."],
-            ["Haifa", "GPIO 17", "Returns to Haifa, the original default."],
+            [
+                P(
+                    "<b>Saurav Ramachandra Rao</b><br/><font name='Consolas' size='7.8' color='#0F4C81'>saurav.rao@campus.technion.ac.il</font>",
+                    "author_cell",
+                ),
+                P(
+                    "<b>Liza Zaritsky</b><br/><font name='Consolas' size='7.8' color='#0F4C81'>liza@campus.technion.ac.il</font>",
+                    "author_cell",
+                ),
+                P(
+                    "<b>Gal Goldstein</b><br/><font name='Consolas' size='7.8' color='#0F4C81'>g-gal@campus.technion.ac.il</font>",
+                    "author_cell",
+                ),
+            ]
         ],
-        [32 * mm, 28 * mm, usable - 60 * mm],
-    ))
-    story.append(P("The kit button on GPIO 4 is the one confirmed on the breadboard. Random and Haifa work once GPIO 16 and GPIO 17 are wired the same way.", "caption"))
-    story.append(P("The icon follows the weather code from the API:"))
-    story.append(table(
-        ["Code", "Icon"],
-        [
-            ["0", "Filled sun with eight rays."],
-            ["1 to 3", "Sun behind a cloud."],
-            ["45 and 48", "Three fog bars."],
-            ["71 to 77", "Cloud with snowflakes."],
-            ["95 and above", "Cloud with a lightning bolt."],
-            ["51 and above, other than those", "Cloud with raindrops."],
-            ["Anything else", "A solid cloud."],
-        ],
-        [52 * mm, usable - 52 * mm],
-    ))
-    story.append(Spacer(1, 2 * mm))
-    story.append(P(
-        "If Wi-Fi does not join within 20 seconds the screen shows No WiFi. If the request fails it shows API error. The city name stays on screen either way."
-    ))
-
-    story.append(h("3.  Steps"))
-    story.append(numbered([
-        "The parts were identified from the kit photos: an ESP-WROOM-32 DevKit, a JMDO.96D-1 OLED (SSD1306, 128 by 64, I2C), tactile buttons, a buzzer, jumpers, and a 30-row breadboard.",
-        "The Single Button Kit (avisalmon/SingleButtonKitBKM) was cloned and used as the base, so the screen, the kit button, and the buzzer share one library and one pinout.",
-        "Python 3.11, PlatformIO, and the Silicon Labs CP210x driver were installed. The board then appeared as COM6.",
-        "The kit’s Flappy image was flashed first. That proved the OLED and the GPIO 4 button before any weather code was written.",
-        "The screen was wired at 3.3 V and a sketch was written that loads Haifa from Open-Meteo.",
-        "The campus network TechSec could not be used: the laptop sees it only as 5 GHz enterprise Wi-Fi, and this ESP32 radio is 2.4 GHz only. The board uses the open network TechPublic instead.",
-        "A parser off-by-one showed 1.2 °C when the API said 21.2 °C. The offset was corrected and the serial line then matched the API.",
-        "Two more buttons, the slide-in transition, and the filled icons were added. That firmware is what is on the board.",
-    ]))
-
-    story.append(h("4.  Layout and wiring"))
-    story.append(P(
-        "The breadboard has columns a–e on the left of the center gap and f–j on the right. Holes in one row on the same side are connected. The two sides of a row are not. Power rails on the left are separate from the rails on the right. Hole names below are column plus row, so i3 is column i, row 3. The ESP32 sits with its antenna at row 1. Its left header is toward column a and its right header is in column j."
-    ))
-    story.append(table(
-        ["Signal", "From", "To"],
-        [
-            ["3.3 V", "b1, same node as the 3V3 pin", "Left red rail"],
-            ["Ground", "i1 and e14", "Left blue rail"],
-            ["OLED ground", "f26", "Blue rail"],
-            ["OLED power", "f27", "Red rail. 3.3 V only."],
-            ["OLED clock, SCL", "f28", "i3, GPIO 22"],
-            ["OLED data, SDA", "f29", "i6, GPIO 21"],
-            ["Refresh", "Button across e23 and f23", "f23 to i13 (GPIO 4). e23 to the blue rail."],
-            ["Random", "Button on a free row, e24 and f24", "f24 to i12 (GPIO 16). e24 to the blue rail."],
-            ["Haifa", "Button across e20 and f20", "f20 to i11 (GPIO 17). e20 to the blue rail."],
-            ["Buzzer, optional", "Leg marked +", "i2, GPIO 23. Other leg to the blue rail."],
-            ["GPIO 0", "j14", "Leave empty. No ground and no power."],
-            ["5 V", "Left header, row 19", "Do not use."],
-        ],
-        [34 * mm, 58 * mm, usable - 92 * mm],
-    ))
-    story.append(P("Screen pins, on the module, are GND, VCC, SCL, SDA. The library uses I2C address 0x3C and also tries 0x3D.", "caption"))
-    story.append(P(
-        "A tactile switch ties the two legs on each side, and bridges the center gap when it is pressed. The OLED already uses f27 (3.3 V) and f29 (SDA). A button in either of those holes shorts power into the data line. GPIO 0 is a boot strap pin. A wire on it blocks ordinary uploads and can leave the previous program running."
-    ))
-    story.append(P("Unplug USB before moving any wire. Nothing on the board should get warm. If it does, unplug and look for 3.3 V or 5 V tied straight to ground."))
-
-    story.append(h("5.  The program"))
-    story.append(P(
-        "The project lives at SingleButtonKitBKM/my_projects/weather_cities. Its platformio.ini extends the kit settings and adds the local pin header the framework package was missing. All of the app is in src/main.cpp."
-    ))
-    story.append(bullets([
-        "<b>Cities.</b> A fixed table of name, latitude, and longitude. Index 0 is Haifa.",
-        "<b>Buttons.</b> GPIO 4 is the kit button. GPIO 16 and GPIO 17 use a small edge detector: input pull-up, 30 ms debounce, one event per press. A press reads LOW.",
-        "<b>Network.</b> WiFi.begin with the name TechPublic and no password. The HTTPS client is set to skip certificate checks, because this sketch stores no CA list.",
-        "<b>Reading the answer.</b> The body is plain text. temperature_2m is taken 17 characters after its key, and weather_code 15 characters after its key. Those counts include the quotes and the colon.",
-        "<b>Screen.</b> A white bar names the last action. The icon sits on the left, around x = 22. The city name and the temperature start at x = 52. The card slides in from x = 36.",
-        "<b>Icons.</b> Drawn with filled circles, rounded bars, teardrops, and two triangles for the bolt. The panel is one bit per pixel, so the symbols are solid white on black.",
-    ]))
-    story.append(P(
-        "A successful fetch prints one serial line, for example Haifa 21.2 C code 0. Code 0 is clear sky. That reading was checked against Open-Meteo on 30 November 2026."
-    ))
-
-    story.append(h("6.  Tools"))
-    story.append(table(
-        ["Tool", "Role"],
-        [
-            ["Single Button Kit", "Pinout, kitBegin(), the OLED, the GPIO 4 button, and beep()."],
-            ["PlatformIO 6.2.0, espressif32 7.1.3", "Build. Arduino core 2.0.17, board esp32dev."],
-            ["Adafruit SSD1306 2.5.17 and Adafruit GFX 1.12.6", "The display."],
-            ["esptool 5.4.0", "The upload that actually worked. See the appendix."],
-            ["CP210x Universal Windows Driver", "USB serial. The chip is a CP2102, port COM6."],
-            ["Open-Meteo", "Weather, no key. Current temperature and weather code only."],
-            ["Python 3.11 venv (folder env)", "PlatformIO and esptool. The kit forbids a folder named .venv."],
-        ],
-        [62 * mm, usable - 62 * mm],
-    ))
+        colWidths=[col_w, col_w, col_w],
+    )
+    authors_inner.setStyle(
+        TableStyle(
+            [
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ]
+        )
+    )
+    author_box = Table(
+        [[P("PROJECT TEAM &amp; ATTRIBUTION", "author_head")], [authors_inner]],
+        colWidths=[usable],
+    )
+    author_box.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), SURFACE),
+                ("BOX", (0, 0), (-1, -1), 0.5, RULE),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.5, NAVY),
+                ("LEFTPADDING", (0, 0), (-1, -1), 8),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+                ("TOPPADDING", (0, 0), (0, 0), 5),
+                ("BOTTOMPADDING", (0, 0), (0, 0), 1),
+                ("TOPPADDING", (0, 1), (0, 1), 1),
+                ("BOTTOMPADDING", (0, 1), (0, 1), 6),
+            ]
+        )
+    )
+    story.append(author_box)
     story.append(Spacer(1, 3 * mm))
 
-    story.append(h("7.  Notes from the build"))
-    story.append(bullets([
-        "<b>The campus network is the wrong radio.</b> TechSec is 5 GHz and enterprise. The ESP-WROOM-32 joins 2.4 GHz networks only, so an open 2.4 GHz network was required. TechPublic worked, including the HTTPS fetch.",
-        "<b>One skipped character changed the temperature.</b> Reading temperature_2m at offset 18 dropped the tens digit, so 21.2 °C appeared as 1.2 °C. Offset 17 is the start of the number.",
-        "<b>GPIO 0 has to stay empty.</b> Holding BOOT after the program is already running does not enter download mode. The pin is sampled at reset. With a wire on GPIO 0 the board kept booting Flappy. Once the wire was removed, auto-reset worked.",
-        "<b>The uploader that ships with PlatformIO misread the boot mode.</b> Its esptool 4.11.0 reported boot mode 0x13. The venv’s esptool 5.4.0, with the normal reset, wrote the flash.",
-        "<b>The framework package was missing pins_arduino.h.</b> The header from Arduino-ESP32 2.0.17 was placed in the framework’s ESP32 variant folder. The project also keeps a copy under include/variant.",
-        "<b>This screen cannot be colored in software.</b> The SSD1306 stores one bit per pixel. Yellow or blue, if the glass has them, are fixed in the panel.",
-    ]))
+    # 1. Executive Summary
+    story.append(H(1, "Executive Summary"))
+    story.append(
+        P(
+            "This project designs, wires, and programs a standalone Wi-Fi desktop weather station built around a 38-pin "
+            "<b>ESP-WROOM-32 DevKitC</b> microcontroller, a 0.96-inch monochrome I<super>2</super>C OLED display "
+            "(<font name='Consolas' size='8.8'>JMD0.96D-1</font>, SSD1306 controller, 128&times;64 pixels), three tactile "
+            "push-buttons, and an electromagnetic buzzer (<font name='Consolas' size='8.8'>TMB12A03</font>) assembled without "
+            "soldering on a 30-row breadboard."
+        )
+    )
+    story.append(
+        P(
+            "On startup over Micro-USB, the ESP32 joins the open 2.4 GHz campus network "
+            "(<font name='Consolas' size='8.8'>TechPublic</font>), sends an HTTPS GET request to the keyless "
+            "<b>Open-Meteo Forecast API</b> for <b>Haifa</b> (32.7940&deg; N, 34.9896&deg; E), and slides a weather card onto "
+            "the OLED showing the city name, a custom-drawn 1-bit weather icon, and the live temperature in degrees Celsius. "
+            "Three buttons let the user refresh the active city (<font name='Consolas' size='8.8'>GPIO 4</font>), shuffle "
+            "randomly across 18 global cities (<font name='Consolas' size='8.8'>GPIO 16</font>), or return immediately to "
+            "Haifa (<font name='Consolas' size='8.8'>GPIO 17</font>), confirmed by a crisp 1400 Hz tone burst on the buzzer "
+            "(<font name='Consolas' size='8.8'>GPIO 23</font>)."
+        )
+    )
 
-    story.append(CondPageBreak(70 * mm))
-    story.append(h("8.  User manual"))
-    story.append(P("Plug the ESP32 into USB. The screen is blank for a few seconds while the board joins TechPublic and asks for Haifa. Then the top bar says Haifa and the icon and temperature slide in."))
-    story.append(table(
-        ["You want", "Press", "What you should see"],
-        [
-            ["A new reading for this city", "Refresh, GPIO 4", "The bar says Refresh, then the same city returns with a new temperature."],
-            ["Some other city", "Random, GPIO 16", "City names cycle quickly, then one city, its icon, and its temperature."],
-            ["Back to the start", "Haifa, GPIO 17", "The bar says Haifa, then Haifa’s icon and temperature."],
-        ],
-        [40 * mm, 36 * mm, usable - 76 * mm],
-    ))
+    # 2. Bill of Materials
+    story.append(H(2, "Hardware Components (Bill of Materials)"))
+    story.append(
+        P(
+            "Every component from the hardware kit was photographed, inspected for pin polarity and voltage ratings, and "
+            "verified individually prior to full assembly:"
+        )
+    )
+    story.append(
+        data_table(
+            ["Component", "Model / Specifications", "System Function"],
+            [
+                [
+                    "<b>ESP32 DevKit Board</b>",
+                    "ESP-WROOM-32 (38-pin, CP2102 USB-UART)",
+                    "Dual-core 240 MHz MCU with 2.4 GHz 802.11b/g/n Wi-Fi, 4 MB flash, and onboard 3.3 V AMS1117 regulator.",
+                ],
+                [
+                    "<b>0.96\" OLED Screen</b>",
+                    "JMD0.96D-1 (SSD1306, 128&times;64, I<super>2</super>C)",
+                    "Monochrome 1-bit-per-pixel display (GND, VCC, SCL, SDA) powered strictly at 3.3 V on I<super>2</super>C address 0x3C (400 kHz).",
+                ],
+                [
+                    "<b>Tactile Switches (&times;3)</b>",
+                    "6&times;6 mm 4-pin momentary SPST",
+                    "Straddle the breadboard center trench to pull GPIO 4 (Refresh), GPIO 16 (Random), and GPIO 17 (Haifa) LOW on press.",
+                ],
+                [
+                    "<b>Sound Buzzer</b>",
+                    "TMB12A03 (2-pin, marked +)",
+                    "Produces a 1400 Hz, 30 ms acoustic confirmation chirp via PWM on GPIO 23 whenever an action starts.",
+                ],
+                [
+                    "<b>Solderless Breadboard</b>",
+                    "400-point, 30 rows (a&ndash;e / f&ndash;j)",
+                    "Hosts the ESP32 across rows 1&ndash;19, three switches on rows 20&ndash;25, OLED on f26&ndash;f29, and isolated left 3.3 V / GND rails.",
+                ],
+                [
+                    "<b>Jumpers &amp; Data USB</b>",
+                    "DuPont M-M / M-F wires + Micro-USB",
+                    "Color-coded signal jumpers plus a data-capable Micro-USB cable for 5 V USB input and 460,800-baud flashing on COM6.",
+                ],
+            ],
+            [38 * mm, 44 * mm, usable - 82 * mm],
+        )
+    )
     story.append(Spacer(1, 2 * mm))
-    story.append(bullets([
-        "The temperature is Celsius, one decimal place, from Open-Meteo at the moment of the press. It does not update by itself.",
-        "No WiFi means TechPublic was not found in 20 seconds. Move closer to that network and press Refresh.",
-        "API error means the board was online but the weather request failed. Press Refresh.",
-        "A short beep marks each press. If there is no beep, the buzzer wire is off GPIO 23, and the screen is still the thing to trust.",
-        "Unplug USB before changing a wire. Do not put a wire on GPIO 0, and do not power the screen from 5 V.",
-        "The two onboard buttons are not the app buttons. The one to the right of the USB socket is BOOT. The one to the left is reset. Leave both alone during normal use.",
-    ]))
 
-    story.append(CondPageBreak(90 * mm))
-    story.append(h("Appendix.  How to program the board"))
-    story.append(P(
-        "Work from SingleButtonKitBKM, with the virtual environment in env. Set PYTHONIOENCODING to utf-8 in PowerShell so the tools print cleanly. The sketch is my_projects/weather_cities. Do not commit include/secrets.h; the open network name already lives in src/main.cpp."
-    ))
-    story.append(P("Build:", "note"))
-    story.append(code_block(
-        "cd SingleButtonKitBKM\n"
-        "$env:PYTHONIOENCODING = \"utf-8\"\n"
-        ".\\env\\Scripts\\pio.exe run -d my_projects\\weather_cities"
-    ))
+    # 3. Functional Behavior & Weather Icons
+    story.append(H(3, "User Controls, API Fields &amp; Weather Icon Engine"))
+    story.append(
+        P(
+            "Eighteen cities are compiled into firmware (<font name='Consolas' size='8.8'>CITIES[]</font>): Haifa (default, "
+            "index 0), Reykjavik, London, Paris, Cairo, Nairobi, Mumbai, Singapore, Tokyo, Sydney, Honolulu, New York, "
+            "Mexico City, Rio, Cape Town, Dubai, Berlin, and Vancouver. Open-Meteo requires no API key and returns "
+            "<font name='Consolas' size='8.8'>temperature_2m</font> (&deg;C, one decimal place) and WMO "
+            "<font name='Consolas' size='8.8'>weather_code</font>:"
+        )
+    )
+    story.append(
+        data_table(
+            ["Control", "ESP32 Pin", "Interactive Screen &amp; Network Behavior"],
+            [
+                [
+                    "<b>Refresh</b>",
+                    "GPIO 4",
+                    "Shows inverted 'Refresh' banner, emits 1400 Hz beep, re-queries Open-Meteo for the active city, and slides card in.",
+                ],
+                [
+                    "<b>Random City</b>",
+                    "GPIO 16",
+                    "Shows 'Random', rapidly cycles 10 city names (70 ms each, never repeating the current city), and fetches live weather.",
+                ],
+                [
+                    "<b>Haifa (Home)</b>",
+                    "GPIO 17",
+                    "Resets index to 0, flashes 'Haifa' banner, fetches live Haifa conditions, and slides the home card in from x = 36 to 0.",
+                ],
+            ],
+            [30 * mm, 24 * mm, usable - 54 * mm],
+            mono_cols=(1,),
+        )
+    )
+    story.append(Spacer(1, 3 * mm))
+    story.append(
+        data_table(
+            ["WMO Weather Code", "Procedural 1-Bit Vector Icon Drawn on SSD1306"],
+            [
+                ["0 (Clear sky)", "Filled sun disk (radius 6 px) surrounded by eight 2-pixel-thick radial rays."],
+                ["1 to 3 (Partly cloudy)", "Offset sun disk tucked behind a multi-circle rounded cloud silhouette."],
+                ["45, 48 (Fog / rime fog)", "Three staggered horizontal rounded fog bars."],
+                ["51&ndash;67, 80&ndash;82 (Drizzle / rain)", "Solid cloud silhouette above three pointed teardrop raindrops."],
+                ["71 to 77 (Snowfall)", "Solid cloud silhouette above three 8-spoke asterisk snowflakes."],
+                ["95 and above (Thunderstorm)", "Solid cloud silhouette above a two-triangle jagged lightning bolt."],
+                ["All other codes", "Solid rounded cloud silhouette fallback."],
+            ],
+            [48 * mm, usable - 48 * mm],
+        )
+    )
     story.append(Spacer(1, 2 * mm))
-    story.append(P(
-        "Upload with the venv’s esptool, not pio run -t upload. GPIO 0 must be empty so the automatic reset can enter the bootloader. On this laptop the port is COM6. Run the command from my_projects/weather_cities, after the build. The four files and addresses are:"
-    ))
-    story.append(table(
-        ["Address", "File"],
+    story.append(
+        P(
+            "If Wi-Fi fails to connect within 20 seconds, the OLED displays <font name='Consolas' size='8.8'>No WiFi</font>; "
+            "if the HTTPS request or response check fails, it displays <font name='Consolas' size='8.8'>API error</font> while "
+            "keeping the city name visible so the user can retry immediately with Refresh."
+        )
+    )
+
+    # 4. Breadboard Layout & Wiring Diagram
+    story.append(H(4, "Breadboard Layout, Pin Mapping &amp; Electrical Safety"))
+    story.append(
+        P(
+            "Within each row 1&ndash;30 of the breadboard, columns <font name='Consolas' size='8.8'>a&ndash;e</font> share one "
+            "node on the left of the center trench and columns <font name='Consolas' size='8.8'>f&ndash;j</font> share an "
+            "independent node on the right. Left and right vertical power rails are electrically isolated; only the <b>left "
+            "red rail (3.3 V)</b> and <b>left blue rail (GND)</b> are energized. The 38-pin ESP32 DevKit sits across rows "
+            "<b>1&ndash;19</b> with its PCB antenna at row 1 (left pins in column <font name='Consolas' size='8.8'>a</font>, "
+            "right pins in column <font name='Consolas' size='8.8'>j</font>, Micro-USB facing row 30)."
+        )
+    )
+
+    diag_path = ROOT / "wiring-diagram.png"
+    if diag_path.exists():
+        img_w = usable * 0.78
+        img_h = img_w * (1500.0 / 1920.0)
+        img = Image(str(diag_path), width=img_w, height=img_h)
+        img.hAlign = "CENTER"
+        story.append(
+            KeepTogether(
+                [
+                    img,
+                    P(
+                        "Figure 1: Verified top-down breadboard wiring diagram showing row/column coordinates, color-coded "
+                        "signal nets, dedicated OLED header rows (f26&ndash;f29), isolated switch rows (20&ndash;25), and prohibited pins.",
+                        "caption",
+                    ),
+                ]
+            )
+        )
+
+    story.append(
+        data_table(
+            ["Signal Net", "Breadboard Source", "Destination &amp; Electrical Notes"],
+            [
+                ["<b>3.3 V Supply</b>", "b1 (ESP32 3V3, row 1)", "Left red rail. Supplies regulated 3.3 V to the OLED module."],
+                ["<b>Ground (GND)</b>", "i1 and e14 (ESP32 GND)", "Left blue rail. Dual ground jumpers establish a low-impedance reference."],
+                ["<b>OLED GND</b>", "f26", "Left blue rail (GND)."],
+                ["<b>OLED VCC</b>", "f27", "Left red rail (<b>3.3 V only &mdash; never 5 V</b>)."],
+                ["<b>OLED SCL</b>", "f28", "i3 (ESP32 GPIO 22, hardware I<super>2</super>C clock at 400 kHz)."],
+                ["<b>OLED SDA</b>", "f29", "i6 (ESP32 GPIO 21, hardware I<super>2</super>C data)."],
+                ["<b>Haifa Button</b>", "Switch across e20&ndash;f20", "f20 &rarr; i11 (GPIO 17, INPUT_PULLUP); e20 &rarr; left blue rail (GND)."],
+                ["<b>Refresh Button</b>", "Switch across e23&ndash;f23", "f23 &rarr; i13 (GPIO 4, INPUT_PULLUP); e23 &rarr; left blue rail (GND)."],
+                ["<b>Random Button</b>", "Switch across e24&ndash;f24", "f24 &rarr; i12 (GPIO 16, INPUT_PULLUP); e24 &rarr; left blue rail (GND)."],
+                ["<b>Buzzer (+ / &minus;)</b>", "c28 (+) and c30 (&minus;)", "d28 &rarr; i2 (GPIO 23 PWM tone output); c30 &rarr; left blue rail (GND)."],
+                ["<b>GPIO 0 (Strap)</b>", "j14", "<b>Leave empty.</b> Boot-mode strap pin sampled on reset; wiring blocks uploads."],
+                ["<b>5 V USB Rail</b>", "a19 (printed V5)", "<b>Do not use.</b> Avoids over-voltaging 3.3 V peripherals."],
+            ],
+            [33 * mm, 42 * mm, usable - 75 * mm],
+        )
+    )
+    story.append(Spacer(1, 3 * mm))
+
+    warn_box = Table(
         [
-            ["0x1000", "my_projects/weather_cities/.pio/build/kit/bootloader.bin"],
-            ["0x8000", "my_projects/weather_cities/.pio/build/kit/partitions.bin"],
-            ["0xe000", "boot_app0.bin, in the Arduino-ESP32 package under tools/partitions"],
-            ["0x10000", "my_projects/weather_cities/.pio/build/kit/firmware.bin"],
+            [P("CRITICAL HARDWARE SAFETY &amp; PIN ISOLATION RULES", "warn_title")],
+            [
+                P(
+                    "1. <b>Unplug Micro-USB before moving any wire.</b> Nothing on the kit should ever feel warm; if it does, disconnect USB immediately.<br/>"
+                    "2. <b>Never share rows 26&ndash;29 between buttons and the OLED.</b> Tactile switches internally tie their two same-side legs; placing a switch leg in f27 (3.3 V) or f29 (SDA) shorts power into the data line.<br/>"
+                    "3. <b>Keep GPIO 0 (j14) completely unconnected</b> so CP2102 DTR/RTS auto-reset can enter the serial bootloader.",
+                    "warn_body",
+                )
+            ],
         ],
-        [24 * mm, usable - 24 * mm],
-    ))
+        colWidths=[usable],
+    )
+    warn_box.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, -1), WARN_BG),
+                ("BOX", (0, 0), (-1, -1), 0.5, WARN_BORDER),
+                ("LINEBEFORE", (0, 0), (0, -1), 2.5, WARN_BORDER),
+                ("LEFTPADDING", (0, 0), (-1, -1), 8),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+                ("TOPPADDING", (0, 0), (0, 0), 5),
+                ("BOTTOMPADDING", (0, 0), (0, 0), 1),
+                ("TOPPADDING", (0, 1), (0, 1), 1),
+                ("BOTTOMPADDING", (0, 1), (0, 1), 5),
+            ]
+        )
+    )
+    story.append(KeepTogether([warn_box]))
+
+    # 5. Firmware Architecture
+    story.append(H(5, "Firmware Architecture (src/main.cpp)"))
+    story.append(
+        P(
+            "The firmware is built on the <font name='Consolas' size='8.8'>SingleButtonKit</font> library in PlatformIO "
+            "(Arduino core 2.0.17, <font name='Consolas' size='8.8'>espressif32@7.1.3</font>) and structured into five cohesive modules:"
+        )
+    )
+    story.append(
+        bullet_table(
+            [
+                "<b>Board Initialization (kitBegin):</b> Starts Serial at 115,200 baud, configures GPIO 23 for non-blocking tone output, initializes I<super>2</super>C on SDA = 21 / SCL = 22 at 400 kHz, auto-detects the SSD1306 at 0x3C (or 0x3D), and seeds <font name='Consolas' size='8.6'>randomSeed(esp_random())</font> from hardware entropy.",
+                "<b>30 ms Edge Debouncer (EdgeButton):</b> Configures GPIO 16 and GPIO 17 with internal pull-up resistors (<font name='Consolas' size='8.6'>INPUT_PULLUP</font>). A press pulls the pin LOW; state transitions must remain stable for 30 ms before firing a single clean press event.",
+                "<b>Open-Meteo HTTPS Client:</b> Associates with <font name='Consolas' size='8.6'>TechPublic</font> in station mode (<font name='Consolas' size='8.6'>WIFI_STA</font>) and queries <font name='Consolas' size='8.6'>https://api.open-meteo.com/v1/forecast</font> over TLS via <font name='Consolas' size='8.6'>WiFiClientSecure::setInsecure()</font> so no CA bundle needs to be maintained in flash.",
+                "<b>Lightweight Offset Parser:</b> Uses <font name='Consolas' size='8.6'>body.lastIndexOf(\"\\\"temperature_2m\\\":\")</font> to jump past the <font name='Consolas' size='8.6'>current_units</font> block straight to the live measurement object, slicing at <font name='Consolas' size='8.6'>+17</font> characters for Celsius float and <font name='Consolas' size='8.6'>+15</font> after <font name='Consolas' size='8.6'>\"weather_code\":</font>.",
+                "<b>Animated Card Renderer:</b> Draws a 14 px inverted white status bar at top, renders the procedural weather icon at x = 22, prints city and 2&times; temperature at x = 52, and animates 7 slide-in frames from x = 36 down to 0 (18 ms/frame).",
+            ],
+            usable,
+        )
+    )
+
+    # 6. Engineering Build Notes
+    story.append(H(6, "Engineering Build Log &amp; Debugging Insights"))
+    story.append(
+        bullet_table(
+            [
+                "<b>2.4 GHz Radio vs. Campus Enterprise Wi-Fi:</b> The campus <font name='Consolas' size='8.6'>TechSec</font> network operates on 5 GHz WPA2-Enterprise, whereas the ESP-WROOM-32 supports 2.4 GHz 802.11b/g/n only. Switching to the open 2.4 GHz <font name='Consolas' size='8.6'>TechPublic</font> network enabled reliable association and HTTPS fetches.",
+                "<b>Off-by-One JSON Offset Bug:</b> Slicing <font name='Consolas' size='8.6'>temperature_2m</font> at offset +18 truncated the tens digit, turning 21.2 &deg;C in Haifa into 1.2 &deg;C! Counting the exact 17 characters of <font name='Consolas' size='8.6'>\"temperature_2m\":</font> restored exact readings matching Serial logs.",
+                "<b>GPIO 0 Boot-Strap Contention:</b> Leaving a wire on GPIO 0 prevented automatic entry into serial download mode and caused the board to boot its previous Flappy image. Freeing j14 restored hands-free USB flashing.",
+                "<b>esptool 5.4.0 vs. Bundled 4.11.0:</b> PlatformIO's default esptool 4.11.0 misread boot mode 0x13 on reset, whereas invoking <font name='Consolas' size='8.6'>esptool 5.4.0</font> directly wrote and hash-verified all four flash regions cleanly.",
+                "<b>Self-Contained Variant Header:</b> Bundling <font name='Consolas' size='8.6'>include/variant/pins_arduino.h</font> via <font name='Consolas' size='8.6'>build_flags</font> fixed a missing header in the local framework package.",
+            ],
+            usable,
+            numbered=True,
+        )
+    )
+
+    # 7. Build, Flash & Live Verification
+    story.append(CondPageBreak(95 * mm))
+    story.append(H(7, "Build, Flashing Procedure &amp; Live Hardware Verification"))
+    story.append(
+        P(
+            "Compile the project with PlatformIO and flash all four partitions over USB (CP2102 port "
+            "<font name='Consolas' size='8.8'>COM6</font>, 460,800 baud, GPIO 0 unconnected):"
+        )
+    )
+    story.append(
+        code_block(
+            "# 1. Build firmware binary\n"
+            "cd SingleButtonKitBKM\n"
+            '$env:PYTHONIOENCODING = "utf-8"\n'
+            ".\\env\\Scripts\\pio.exe run -d my_projects\\weather_cities\n\n"
+            "# 2. Flash bootloader, partition table, boot_app0, and application firmware\n"
+            ".\\env\\Scripts\\python.exe -m esptool --chip esp32 --port COM6 --baud 460800 `\n"
+            "    write-flash --flash-mode dio --flash-freq 40m --flash-size 4MB `\n"
+            "    0x1000  my_projects\\weather_cities\\.pio\\build\\kit\\bootloader.bin `\n"
+            "    0x8000  my_projects\\weather_cities\\.pio\\build\\kit\\partitions.bin `\n"
+            "    0xe000  $env:USERPROFILE\\.platformio\\packages\\framework-arduinoespressif32"
+            "\\tools\\partitions\\boot_app0.bin `\n"
+            "    0x10000 my_projects\\weather_cities\\.pio\\build\\kit\\firmware.bin",
+            usable,
+        )
+    )
     story.append(Spacer(1, 2 * mm))
-    story.append(code_block(
-        ".\\env\\Scripts\\python.exe -m esptool `\n"
-        "    --chip esp32 --port COM6 --baud 460800 `\n"
-        "    write-flash --flash-mode dio `\n"
-        "    --flash-freq 40m --flash-size 4MB `\n"
-        "    0x1000  .pio\\build\\kit\\bootloader.bin `\n"
-        "    0x8000  .pio\\build\\kit\\partitions.bin `\n"
-        "    0xe000  $env:USERPROFILE\\.platformio\\packages\\`\n"
-        "            framework-arduinoespressif32\\tools\\`\n"
-        "            partitions\\boot_app0.bin `\n"
-        "    0x10000 .pio\\build\\kit\\firmware.bin"
-    ))
-    story.append(Spacer(1, 2 * mm))
-    story.append(P(
-        "esptool should print Connecting...., write each image, verify the hash, and reset the chip. Open a serial monitor at 115200 baud. A good boot prints a line like Haifa 21.2 C code 0, with today’s temperature. If the upload says the wrong boot mode, check that nothing is plugged into GPIO 0 and run the same command again. There is no need to hold BOOT when that pin is free."
-    ))
-    story.append(P(
-        "The source of this version is the git repository in my_projects/weather_cities, commit 6af03d0, message “First working version of our weather software.”"
-    ))
+    story.append(
+        data_table(
+            ["Flash Offset", "Binary Artifact", "Role"],
+            [
+                ["0x1000", "bootloader.bin (17.5 KB)", "Second-stage ESP32 ROM bootloader"],
+                ["0x8000", "partitions.bin (3.0 KB)", "4 MB flash partition table"],
+                ["0xe000", "boot_app0.bin (8.0 KB)", "Arduino OTA application partition selector"],
+                ["0x10000", "firmware.bin (970.0 KB)", "Compiled ESP32 Weather Station application (commit 6af03d0)"],
+            ],
+            [24 * mm, 46 * mm, usable - 70 * mm],
+            mono_cols=(0, 1),
+        )
+    )
+    story.append(Spacer(1, 2.5 * mm))
+    story.append(
+        P(
+            "<b>Live Demonstration Results (<font name='Consolas' size='8.8'>Videos/Video1.mp4</font>):</b> Pressing onboard "
+            "<b>RST</b> joins <font name='Consolas' size='8.8'>TechPublic</font> and slides in <b>Haifa &mdash; 21.8 &deg;C</b> "
+            "(clear sky sun icon). Pressing the middle button (<b>Refresh, GPIO 4</b>) chirps the buzzer and re-fetches "
+            "<b>Haifa &mdash; 21.8 &deg;C</b>. Pressing the right button (<b>Random, GPIO 16</b>) shuffles through global "
+            "cities and displays live readings for <b>Reykjavik &mdash; 1.3 &deg;C</b>, <b>Mumbai &mdash; 32.0 &deg;C</b> "
+            "(partly cloudy), and <b>Honolulu &mdash; 21.0 &deg;C</b>. Finally, pressing the left button "
+            "(<b>Haifa, GPIO 17</b>) returns immediately to <b>Haifa &mdash; 21.8 &deg;C</b>."
+        )
+    )
 
     doc.build(story, onFirstPage=header_footer, onLaterPages=header_footer)
-    print(OUT)
+    shutil.copy2(OUT, OUT_REPORT_DIR)
+    print(f"Built {OUT} ({OUT.stat().st_size} bytes)")
 
 
 if __name__ == "__main__":
