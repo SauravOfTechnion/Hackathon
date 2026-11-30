@@ -7,26 +7,31 @@
   <meta name="description" content="End-to-end ESP32 Wi-Fi Weather Station with SSD1306 OLED, 3 tactile buttons, and sound buzzer. Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation & Language Selector -->
+  <!-- Sticky Instrument Navigation Bar -->
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-block">
-        <a href="#top" class="brand-title" data-i18n="brandTitle">ESP32 Wi-Fi Weather Station</a>
-        <span class="brand-course" data-i18n="brandCourse">Technion — Selected Topics: Generative AI Tools (Winter, 00360714)</span>
-      </div>
-      <div class="header-controls">
-        <nav class="main-nav" aria-label="Primary sections">
+      <a href="#top" class="brand-group">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandTitle">ESP32 Wi-Fi Weather Station</span>
+          <span class="brand-sub" data-i18n="brandCourse">Technion — Selected Topics: Generative AI Tools (00360714)</span>
+        </span>
+      </a>
+
+      <div class="header-end">
+        <nav class="nav-links" aria-label="Primary sections">
           <a href="#demo" data-i18n="navVideo">Live Demo</a>
           <a href="#components" data-i18n="navComponents">Components</a>
           <a href="#wiring" data-i18n="navWiring">Wiring</a>
           <a href="#firmware" data-i18n="navFirmware">Firmware</a>
-          <a href="#notes" data-i18n="navNotes">Build Notes</a>
+          <a href="#notes" data-i18n="navNotes">Build Log</a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Language selection">
+
+        <div class="lang-toggle" role="group" aria-label="Language selection">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
           <button type="button" class="lang-btn" data-lang="he" aria-pressed="false">עברית</button>
         </div>
@@ -35,504 +40,531 @@
   </header>
 
   <main id="top">
-    <!-- Hero + Live 128x64 SSD1306 OLED Bench Simulator -->
-    <section class="hero">
-      <div class="container hero-grid">
+    <!-- Hero Stage: FR4 Obsidian Bench + Live 128x64 SSD1306 Hardware Console -->
+    <section class="hero-stage">
+      <div class="container hero-split">
         <div class="hero-copy">
-          <div class="course-banner" data-i18n="courseBadge">
-            Technion — Israel Institute of Technology | Selected Topics: Generative AI Tools — Winter — 00360714 (נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714)
+          <div class="course-meta-stack">
+            <span class="course-code-pill" data-i18n="courseCodePill">Technion — Course 00360714 (Winter)</span>
+            <span class="course-title-dual" data-i18n="courseSubtitle">Selected Topics: Generative AI Tools | נושאים נבחרים: כלי AI גנרטיביים - חורף</span>
           </div>
-          <h1 data-i18n="heroTitle">ESP32 Wi-Fi Weather Station</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            A breadboard weather instrument built around a 38-pin ESP-WROOM-32, a 0.96-inch SSD1306 OLED screen, three tactile push-buttons, and an electromagnetic buzzer. Over campus Wi-Fi and the Open-Meteo HTTPS API, it displays live city temperatures and procedural 1-bit weather icons.
+
+          <h1 class="hero-headline" data-i18n="heroTitle">ESP32 Wi-Fi Weather Station</h1>
+          <p class="hero-summary" data-i18n="heroLead">
+            A standalone breadboard meteorological instrument built around a 38-pin ESP-WROOM-32, a 0.96-inch SSD1306 OLED display, three momentary switches, and an acoustic buzzer. Over campus Wi-Fi and the Open-Meteo HTTPS API, it renders live temperatures and procedural 1-bit weather icons for 18 global cities.
           </p>
 
-          <div class="hero-actions">
-            <a href="#demo" class="btn btn-primary" data-i18n="ctaVideo">Watch Hardware Demo</a>
-            <a href="#firmware" class="btn btn-secondary" data-i18n="ctaFirmware">Download Firmware &amp; Code</a>
-            <a href="ESP32_Weather_App_Report.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="ctaReport">Read Technical Report (PDF)</a>
+          <div class="spec-pills" aria-label="Hardware summary">
+            <span class="spec-pill">ESP-WROOM-32 · 240 MHz</span>
+            <span class="spec-pill">SSD1306 128×64 I²C (0x3C)</span>
+            <span class="spec-pill">3 GPIO Switches + 1400 Hz Buzzer</span>
+            <span class="spec-pill">Open-Meteo TLS · 18 Cities</span>
           </div>
 
-          <div class="authors-card">
-            <p class="authors-heading" data-i18n="authorsHeading">Project Team — Technion Course 00360714</p>
-            <div class="authors-list">
-              <div class="author-item">
-                <span class="author-name">Saurav Ramachandra Rao</span>
-                <a class="author-email" href="mailto:saurav.rao@campus.technion.ac.il">saurav.rao@campus.technion.ac.il</a>
-              </div>
-              <div class="author-item">
-                <span class="author-name">Liza Zaritsky</span>
-                <a class="author-email" href="mailto:liza@campus.technion.ac.il">liza@campus.technion.ac.il</a>
-              </div>
-              <div class="author-item">
-                <span class="author-name">Gal Goldstein</span>
-                <a class="author-email" href="mailto:g-gal@campus.technion.ac.il">g-gal@campus.technion.ac.il</a>
-              </div>
-            </div>
+          <div class="hero-cta-row">
+            <a href="#demo" class="btn btn-phosphor" data-i18n="ctaVideo">Watch Hardware Demo</a>
+            <a href="#firmware" class="btn btn-ghost-dark" data-i18n="ctaFirmware">Download Firmware &amp; Code</a>
+            <a href="ESP32_Weather_App_Report.pdf" target="_blank" rel="noopener" class="btn btn-ghost-dark" data-i18n="ctaReport">Technical Report (PDF)</a>
           </div>
         </div>
 
-        <!-- Live Interactive 128x64 OLED + 3-Button Breadboard Simulator -->
-        <aside class="sim-unit" aria-label="Interactive ESP32 OLED Simulator">
-          <div class="sim-top-meta">
-            <span>JMD0.96D-1 (SSD1306 128×64 I²C 0x3C)</span>
-            <span class="sim-status-dot">Open-Meteo Live</span>
+        <!-- Interactive 128x64 OLED + 3-Button Hardware Console -->
+        <aside class="instrument-pcb" aria-label="Interactive ESP32 OLED Simulator">
+          <div class="pcb-silkscreen-top">
+            <span>JMD0.96D-1 · SSD1306 · 3.3V</span>
+            <span class="live-indicator">Open-Meteo Live</span>
           </div>
 
-          <div class="oled-bezel">
-            <div class="oled-pins-row" aria-hidden="true">
+          <div class="oled-module-housing">
+            <div class="oled-header-pads" aria-hidden="true">
               <span>GND</span>
-              <span>VCC 3.3V</span>
+              <span>VCC 3V3</span>
               <span>SCL 22</span>
               <span>SDA 21</span>
             </div>
-            <div class="oled-screen-wrap">
+            <div class="oled-glass-aperture">
               <canvas id="oledCanvas" width="128" height="64"></canvas>
             </div>
           </div>
 
-          <div class="sim-controls-row">
-            <button type="button" class="tactile-btn" data-sim="haifa" data-pin="17">
-              <span class="tactile-cap" aria-hidden="true"></span>
-              <span class="tactile-label">Haifa</span>
-              <span class="tactile-pin">GPIO 17</span>
+          <div class="switch-bank">
+            <button type="button" class="hw-switch" data-sim="haifa" data-pin="17">
+              <span class="switch-plunger" aria-hidden="true"></span>
+              <span class="switch-name">Haifa</span>
+              <span class="switch-gpio">GPIO 17</span>
             </button>
-            <button type="button" class="tactile-btn" data-sim="refresh" data-pin="4">
-              <span class="tactile-cap" aria-hidden="true"></span>
-              <span class="tactile-label">Refresh</span>
-              <span class="tactile-pin">GPIO 4</span>
+            <button type="button" class="hw-switch" data-sim="refresh" data-pin="4">
+              <span class="switch-plunger" aria-hidden="true"></span>
+              <span class="switch-name">Refresh</span>
+              <span class="switch-gpio">GPIO 4</span>
             </button>
-            <button type="button" class="tactile-btn" data-sim="random" data-pin="16">
-              <span class="tactile-cap" aria-hidden="true"></span>
-              <span class="tactile-label">Random</span>
-              <span class="tactile-pin">GPIO 16</span>
+            <button type="button" class="hw-switch" data-sim="random" data-pin="16">
+              <span class="switch-plunger" aria-hidden="true"></span>
+              <span class="switch-name">Random</span>
+              <span class="switch-gpio">GPIO 16</span>
             </button>
           </div>
 
-          <div class="sim-serial-bar">
-            <span id="serialOutput">Serial 115200: Haifa 21.8 C code 0</span>
-            <button type="button" id="audioToggle" class="audio-toggle" aria-pressed="true">Buzzer: ON</button>
+          <div class="uart-console-bar">
+            <span id="serialOutput" class="uart-line">Serial 115200: Haifa 21.8 C code 0</span>
+            <button type="button" id="audioToggle" class="buzzer-btn" aria-pressed="true">1400 Hz: ON</button>
           </div>
 
-          <p class="sim-caption" data-i18n="simCaption">
-            Interactive 128×64 SSD1306 replica running the exact firmware pixel geometry and querying live Open-Meteo temperatures for all 18 built-in cities. Press Haifa, Refresh, or Random.
+          <p class="sim-footnote" data-i18n="simCaption">
+            Pixel-accurate 128×64 SSD1306 replica executing the exact C++ icon geometry and fetching live Open-Meteo readings. Press Haifa, Refresh, or Random.
           </p>
         </aside>
       </div>
-    </section>
 
-    <!-- Section 1: Final Results — Live Hardware Video -->
-    <section id="demo" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 data-i18n="videoTitle">Final Hardware Demonstration</h2>
-          <p data-i18n="videoSubtitle">
-            Recorded live on the Technion campus over the open 2.4 GHz TechPublic network (enable sound to hear voice narration and the 1400 Hz buzzer confirmation chirps).
-          </p>
-        </div>
-
-        <div class="video-layout">
-          <div class="video-frame">
-            <video id="demoVideo" controls playsinline preload="metadata" poster="assets/video-poster.jpg">
-              <source src="Videos/Video1.mp4" type="video/mp4" />
-              Your browser does not support HTML5 video. Download <a href="Videos/Video1.mp4">Videos/Video1.mp4</a> directly.
-            </video>
-            <div class="video-meta-bar">
-              <span class="ltr-token" data-i18n="videoMetaLeft">Source: Videos/Video1.mp4 | 1280×720 | 30 fps with stereo audio</span>
-              <span class="ltr-token" data-i18n="videoMetaRight">Network: TechPublic (2.4 GHz) | API: Open-Meteo HTTPS</span>
+      <!-- Full-Width Team Attribution Ledger Bar -->
+      <div class="team-ledger">
+        <div class="container team-ledger-inner">
+          <div class="team-ledger-label" data-i18n="authorsHeading">Project Authors</div>
+          <div class="team-members-row">
+            <div class="member-entry">
+              <span class="member-name">Saurav Ramachandra Rao</span>
+              <a class="member-mail" href="mailto:saurav.rao@campus.technion.ac.il">saurav.rao@campus.technion.ac.il</a>
+            </div>
+            <div class="member-entry">
+              <span class="member-name">Liza Zaritsky</span>
+              <a class="member-mail" href="mailto:liza@campus.technion.ac.il">liza@campus.technion.ac.il</a>
+            </div>
+            <div class="member-entry">
+              <span class="member-name">Gal Goldstein</span>
+              <a class="member-mail" href="mailto:g-gal@campus.technion.ac.il">g-gal@campus.technion.ac.il</a>
             </div>
           </div>
-
-          <div class="chapters-panel">
-            <h3 data-i18n="chaptersTitle">Timestamped Walkthrough</h3>
-            <p class="chapters-hint" data-i18n="chaptersHint">Select any moment to jump the video directly to that hardware test:</p>
-            <div class="chapter-list">
-              <button type="button" class="chapter-btn" data-seek="3">
-                <span class="chapter-time">00:03</span>
-                <span class="chapter-desc" data-i18n="chap1">Hardware RST press — joins TechPublic and slides in Haifa (21.8 °C)</span>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="8">
-                <span class="chapter-time">00:08</span>
-                <span class="chapter-desc" data-i18n="chap2">Middle button (GPIO 4 · Refresh) — 1400 Hz chirp and live Haifa re-fetch</span>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="13">
-                <span class="chapter-time">00:13</span>
-                <span class="chapter-desc" data-i18n="chap3">Right button (GPIO 16 · Random) — 10-city shuffle lands on Reykjavik (1.3 °C)</span>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="23">
-                <span class="chapter-time">00:23</span>
-                <span class="chapter-desc" data-i18n="chap4">Right button (GPIO 16 · Random) — shuffles and fetches Mumbai (32.0 °C)</span>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="30">
-                <span class="chapter-time">00:30</span>
-                <span class="chapter-desc" data-i18n="chap5">Right button (GPIO 16 · Random) — shuffles and fetches Honolulu (21.0 °C)</span>
-              </button>
-              <button type="button" class="chapter-btn" data-seek="34">
-                <span class="chapter-time">00:34</span>
-                <span class="chapter-desc" data-i18n="chap6">Left button (GPIO 17 · Haifa) — returns home to Haifa (21.8 °C)</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Captured OLED Readout Frames -->
-        <div class="snapshots-strip">
-          <figure class="snapshot-item">
-            <img src="assets/video-poster.jpg" alt="OLED displaying Haifa 21.8 C with clear sun icon" loading="lazy" />
-            <figcaption>
-              <span data-i18n="snapHaifa">Boot / Home: Haifa</span>
-              <strong class="ltr-token">21.8 °C</strong>
-            </figcaption>
-          </figure>
-          <figure class="snapshot-item">
-            <img src="assets/frame-reykjavik.jpg" alt="OLED displaying Reykjavik 1.3 C" loading="lazy" />
-            <figcaption>
-              <span data-i18n="snapReyk">Random #1: Reykjavik</span>
-              <strong class="ltr-token">1.3 °C</strong>
-            </figcaption>
-          </figure>
-          <figure class="snapshot-item">
-            <img src="assets/frame-mumbai.jpg" alt="OLED displaying Mumbai 32.0 C with partly cloudy icon" loading="lazy" />
-            <figcaption>
-              <span data-i18n="snapMumbai">Random #2: Mumbai</span>
-              <strong class="ltr-token">32.0 °C</strong>
-            </figcaption>
-          </figure>
-          <figure class="snapshot-item">
-            <img src="assets/frame-honolulu.jpg" alt="OLED displaying Honolulu 21.0 C" loading="lazy" />
-            <figcaption>
-              <span data-i18n="snapHonolulu">Random #3: Honolulu</span>
-              <strong class="ltr-token">21.0 °C</strong>
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Hardware Components Used (BOM + Real Lab Photos) -->
-    <section id="components" class="section section-surface">
-      <div class="container">
-        <div class="section-header">
-          <h2 data-i18n="bomTitle">Hardware Components Used</h2>
-          <p data-i18n="bomSubtitle">
-            Every module in the kit was photographed, checked for voltage tolerance, and verified on the breadboard before writing the weather firmware.
-          </p>
-        </div>
+    <!-- Light Drafting Scope -->
+    <div class="light-scope">
+      <!-- Section 1: Final Hardware Video & Upright OLED Captures -->
+      <section id="demo" class="sheet-section sheet-pure">
+        <div class="container">
+          <div class="section-intro">
+            <h2 data-i18n="videoTitle">Final Hardware Demonstration</h2>
+            <p data-i18n="videoSubtitle">
+              Recorded live on the Technion campus over the open 2.4 GHz TechPublic wireless network. Unmute the player to hear the spoken walkthrough and the 1400 Hz buzzer confirmation chirps on each button press.
+            </p>
+          </div>
 
-        <div class="table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th data-i18n="bomColPart">Component</th>
-                <th data-i18n="bomColSpec">Model &amp; Electrical Specs</th>
-                <th data-i18n="bomColRole">Role in Weather Station</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong data-i18n="bom1Part">ESP32 DevKit Board</strong></td>
-                <td><code data-i18n="bom1Spec">ESP-WROOM-32 (38-pin, CP2102 USB-UART, Micro-USB)</code></td>
-                <td data-i18n="bom1Role">Dual-core 240 MHz MCU with 2.4 GHz 802.11b/g/n Wi-Fi, 4 MB flash, hardware RNG, and 3.3 V AMS1117 regulator.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="bom2Part">0.96" OLED Display</strong></td>
-                <td><code data-i18n="bom2Spec">JMD0.96D-1 (SSD1306, 128×64 px, I²C 0x3C)</code></td>
-                <td data-i18n="bom2Role">4-pin monochrome 1-bit display (GND, VCC, SCL, SDA) powered strictly at 3.3 V over 400 kHz hardware I²C.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="bom3Part">Tactile Push-Buttons (×3)</strong></td>
-                <td><code data-i18n="bom3Spec">6×6 mm 4-pin momentary SPST switches</code></td>
-                <td data-i18n="bom3Role">Straddle the breadboard center trench on rows 20–25 to pull GPIO 17 (Haifa), GPIO 4 (Refresh), and GPIO 16 (Random) LOW.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="bom4Part">Sound Buzzer</strong></td>
-                <td><code data-i18n="bom4Spec">TMB12A03 (2-pin, positive lead marked +)</code></td>
-                <td data-i18n="bom4Role">Driven by a non-blocking 1400 Hz, 30 ms PWM tone on GPIO 23 to confirm each button press.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="bom5Part">Solderless Breadboard</strong></td>
-                <td><code data-i18n="bom5Spec">400 tie-points, 30 rows (columns a–e / f–j)</code></td>
-                <td data-i18n="bom5Role">Seats the 38-pin ESP32 across rows 1–19, switches on rows 20–25, OLED header on f26–f29, and left 3.3 V / GND rails.</td>
-              </tr>
-              <tr>
-                <td><strong data-i18n="bom6Part">DuPont Jumpers &amp; USB Cable</strong></td>
-                <td><code data-i18n="bom6Spec">M-M / M-F jumper wires + data Micro-USB</code></td>
-                <td data-i18n="bom6Role">Routes power, I²C, and GPIO nets without soldering; links CP2102 UART to the host PC at 460,800 baud (COM6).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+          <div class="demo-stage">
+            <div class="cinema-box">
+              <video id="demoVideo" controls playsinline preload="metadata" poster="assets/video-poster.jpg">
+                <source src="Videos/Video1.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video. Download <a href="Videos/Video1.mp4">Videos/Video1.mp4</a>.
+              </video>
+              <div class="cinema-telemetry">
+                <span class="ltr-token" data-i18n="videoMetaLeft">Videos/Video1.mp4 · 1280×720 · 30 fps · Stereo AAC</span>
+                <span class="ltr-token" data-i18n="videoMetaRight">Wi-Fi: TechPublic (2.4 GHz) · Open-Meteo HTTPS</span>
+              </div>
+            </div>
 
-        <!-- Real Kit Photographs from Images/ -->
-        <div class="photo-grid">
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/2.jpg" data-zoom-alt="ESP-WROOM-32 38-pin top silkscreen">
-              <img src="Images/2.jpg" alt="ESP-WROOM-32 38-pin top silkscreen" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph2Title">ESP-WROOM-32 (Top Pinout)</strong>
-              <span data-i18n="ph2Desc">38-pin silkscreen showing 3V3, GND, GPIO 4/16/17/21/22/23, CP2102 UART, and RST/BOOT buttons.</span>
-            </figcaption>
-          </figure>
+            <div class="walkthrough-rail">
+              <div class="walkthrough-head">
+                <h3 data-i18n="chaptersTitle">Timestamped Sequence</h3>
+                <p data-i18n="chaptersHint">Click any step to seek directly to that test on the breadboard:</p>
+              </div>
+              <div class="chapter-seq">
+                <button type="button" class="chapter-step" data-seek="3" data-end="8">
+                  <span class="chapter-ts">00:03</span>
+                  <span class="chapter-label" data-i18n="chap1">Hardware RST press — joins TechPublic and slides in Haifa (21.8 °C)</span>
+                </button>
+                <button type="button" class="chapter-step" data-seek="8" data-end="13">
+                  <span class="chapter-ts">00:08</span>
+                  <span class="chapter-label" data-i18n="chap2">Middle button (GPIO 4 · Refresh) — 1400 Hz chirp and live Haifa re-fetch</span>
+                </button>
+                <button type="button" class="chapter-step" data-seek="13" data-end="22">
+                  <span class="chapter-ts">00:13</span>
+                  <span class="chapter-label" data-i18n="chap3">Right button (GPIO 16 · Random) — 10-city shuffle lands on Reykjavik (1.3 °C)</span>
+                </button>
+                <button type="button" class="chapter-step" data-seek="23" data-end="29">
+                  <span class="chapter-ts">00:23</span>
+                  <span class="chapter-label" data-i18n="chap4">Right button (GPIO 16 · Random) — shuffles and fetches Mumbai (32.0 °C)</span>
+                </button>
+                <button type="button" class="chapter-step" data-seek="30" data-end="34">
+                  <span class="chapter-ts">00:30</span>
+                  <span class="chapter-label" data-i18n="chap5">Right button (GPIO 16 · Random) — shuffles and fetches Honolulu (21.0 °C)</span>
+                </button>
+                <button type="button" class="chapter-step" data-seek="34" data-end="40">
+                  <span class="chapter-ts">00:34</span>
+                  <span class="chapter-label" data-i18n="chap6">Left button (GPIO 17 · Haifa) — returns home immediately to Haifa (21.8 °C)</span>
+                </button>
+              </div>
+            </div>
+          </div>
 
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/1.jpg" data-zoom-alt="ESP32 DevKit underside 38 header pins">
-              <img src="Images/1.jpg" alt="ESP32 DevKit underside 38 header pins" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph1Title">ESP32 DevKit (Bottom Headers)</strong>
-              <span data-i18n="ph1Desc">Dual 19-pin 2.54 mm male headers that seat into columns a and j across breadboard rows 1–19.</span>
-            </figcaption>
-          </figure>
+          <!-- Upright, Centered OLED Hardware Readouts -->
+          <div class="oled-captures-grid">
+            <figure class="oled-capture-card">
+              <button type="button" class="oled-capture-btn" data-seek="7" aria-label="Jump video to Haifa 21.8 C">
+                <img src="assets/oled-haifa.jpg" alt="Close-up of physical OLED screen showing Haifa 21.8 C and clear sun icon" loading="lazy" />
+              </button>
+              <figcaption class="oled-capture-meta">
+                <span data-i18n="snapHaifa">Boot / Home: Haifa</span>
+                <span class="oled-capture-temp ltr-token">21.8 °C</span>
+              </figcaption>
+            </figure>
 
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/7.jpg" data-zoom-alt="JMD0.96D-1 0.96 inch I2C OLED front">
-              <img src="Images/7.jpg" alt="JMD0.96D-1 0.96 inch I2C OLED front" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph7Title">JMD0.96D-1 OLED (Front Panel)</strong>
-              <span data-i18n="ph7Desc">128×64 monochrome panel with top 4-pin header: GND, VCC (3.3 V), SCL, SDA.</span>
-            </figcaption>
-          </figure>
+            <figure class="oled-capture-card">
+              <button type="button" class="oled-capture-btn" data-seek="19" aria-label="Jump video to Reykjavik 1.3 C">
+                <img src="assets/oled-reykjavik.jpg" alt="Close-up of physical OLED screen showing Reykjavik 1.3 C" loading="lazy" />
+              </button>
+              <figcaption class="oled-capture-meta">
+                <span data-i18n="snapReyk">Random #1: Reykjavik</span>
+                <span class="oled-capture-temp ltr-token">1.3 °C</span>
+              </figcaption>
+            </figure>
 
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/6.jpg" data-zoom-alt="JMD0.96D-1 OLED back PCB">
-              <img src="Images/6.jpg" alt="JMD0.96D-1 OLED back PCB" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph6Title">OLED Module (Back PCB)</strong>
-              <span data-i18n="ph6Desc">I²C address strapping pads (0x7A/0x7B 8-bit = 0x3D/0x3C 7-bit) and NFP1315/SSD1306 ribbon.</span>
-            </figcaption>
-          </figure>
+            <figure class="oled-capture-card">
+              <button type="button" class="oled-capture-btn" data-seek="27" aria-label="Jump video to Mumbai 32.0 C">
+                <img src="assets/oled-mumbai.jpg" alt="Close-up of physical OLED screen showing Mumbai 32.0 C and partly cloudy icon" loading="lazy" />
+              </button>
+              <figcaption class="oled-capture-meta">
+                <span data-i18n="snapMumbai">Random #2: Mumbai</span>
+                <span class="oled-capture-temp ltr-token">32.0 °C</span>
+              </figcaption>
+            </figure>
 
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/3.jpg" data-zoom-alt="TMB12A03 buzzer">
-              <img src="Images/3.jpg" alt="TMB12A03 buzzer" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph3Title">TMB12A03 Sound Buzzer</strong>
-              <span data-i18n="ph3Desc">2-pin acoustic transducer with molded (+) polarity mark and longer anode lead for GPIO 23.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/4.jpg" data-zoom-alt="Three tactile push buttons">
-              <img src="Images/4.jpg" alt="Three tactile push buttons" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph4Title">Three 6×6 mm Tactile Switches</strong>
-              <span data-i18n="ph4Desc">Four-leg momentary switches used for Haifa (GPIO 17), Refresh (GPIO 4), and Random (GPIO 16).</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/5.jpg" data-zoom-alt="DuPont jumper wires">
-              <img src="Images/5.jpg" alt="DuPont jumper wires" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph5Title">DuPont Jumper Leads</strong>
-              <span data-i18n="ph5Desc">Male-to-male and male-to-female jumpers for breadboard routing and off-board OLED placement.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <button type="button" class="photo-btn" data-zoom-src="Images/9.jpg" data-zoom-alt="30-row solderless breadboard">
-              <img src="Images/9.jpg" alt="30-row solderless breadboard" loading="lazy" />
-            </button>
-            <figcaption>
-              <strong data-i18n="ph9Title">30-Row Solderless Breadboard</strong>
-              <span data-i18n="ph9Desc">Split a–e and f–j tie-point strips across the center trench with independent left/right power rails.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: ESP32 Connections & Breadboard Wiring -->
-    <section id="wiring" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 data-i18n="wiringTitle">ESP32 Connections &amp; Breadboard Wiring</h2>
-          <p data-i18n="wiringSubtitle">
-            The 38-pin ESP32 straddles the center trench across rows 1–19 (antenna at row 1, USB facing row 30). Only the left power rails (red = 3.3 V, blue = GND) are energized.
-          </p>
-        </div>
-
-        <div class="diagram-showcase">
-          <button type="button" class="photo-btn" style="background:#f8fafc" data-zoom-src="assets/wiring-diagram.svg" data-zoom-alt="ESP32 Weather Station Breadboard Wiring Diagram">
-            <img src="assets/wiring-diagram.svg" alt="Top-down ESP32 Weather Station breadboard wiring diagram" />
-          </button>
-          <div class="diagram-toolbar">
-            <span data-i18n="diagramNote">Click the diagram to inspect full-resolution coordinates, or download the vector SVG.</span>
-            <a href="assets/wiring-diagram.svg" target="_blank" rel="noopener" data-i18n="diagramSvgLink">Open Vector SVG</a>
+            <figure class="oled-capture-card">
+              <button type="button" class="oled-capture-btn" data-seek="33" aria-label="Jump video to Honolulu 21.0 C">
+                <img src="assets/oled-honolulu.jpg" alt="Close-up of physical OLED screen showing Honolulu 21.0 C" loading="lazy" />
+              </button>
+              <figcaption class="oled-capture-meta">
+                <span data-i18n="snapHonolulu">Random #3: Honolulu</span>
+                <span class="oled-capture-temp ltr-token">21.0 °C</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
+      </section>
 
-        <div class="filter-bar" role="group" aria-label="Filter wiring connections">
-          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">All Connections (12)</button>
-          <button type="button" class="filter-chip" data-filter="power" aria-pressed="false" data-i18n="filterPower">Power &amp; Ground</button>
-          <button type="button" class="filter-chip" data-filter="oled" aria-pressed="false" data-i18n="filterOled">OLED (I²C)</button>
-          <button type="button" class="filter-chip" data-filter="buttons" aria-pressed="false" data-i18n="filterButtons">3 Buttons</button>
-          <button type="button" class="filter-chip" data-filter="buzzer" aria-pressed="false" data-i18n="filterBuzzer">Buzzer</button>
-          <button type="button" class="filter-chip" data-filter="guard" aria-pressed="false" data-i18n="filterGuard">Do Not Wire</button>
-        </div>
-
-        <div class="table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th data-i18n="wColNet">Signal Net</th>
-                <th data-i18n="wColFrom">Breadboard Source</th>
-                <th data-i18n="wColTo">ESP32 Pin / Destination</th>
-                <th data-i18n="wColNotes">Electrical Role &amp; Notes</th>
-              </tr>
-            </thead>
-            <tbody id="wiringTableBody"></tbody>
-          </table>
-        </div>
-
-        <div class="safety-callout">
-          <h3 data-i18n="safetyTitle">Hardware Protection &amp; Boot-Strap Rules</h3>
-          <ul>
-            <li data-i18n="safety1">Unplug Micro-USB before moving any jumper wire. If any chip feels warm, disconnect power immediately and check for a 3.3 V-to-GND short.</li>
-            <li data-i18n="safety2">Power the OLED strictly from 3.3 V (left red rail) — never wire the 5 V pin (a19).</li>
-            <li data-i18n="safety3">Keep tactile buttons on rows 20–25 clear of OLED rows f26–f29. A switch permanently ties its two same-side legs; sharing f27 (3.3 V) or f29 (SDA) shorts power into the data line.</li>
-            <li data-i18n="safety4">Leave GPIO 0 (j14) completely unconnected. GPIO 0 is sampled on reset to choose flash download mode; a wire on it blocks uploads.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Firmware & Flashing Guide -->
-    <section id="firmware" class="section section-surface">
-      <div class="container">
-        <div class="section-header">
-          <h2 data-i18n="fwTitle">Firmware &amp; End-to-End Flashing Guide</h2>
-          <p data-i18n="fwSubtitle">
-            Written in C++ for Arduino-ESP32 with PlatformIO (commit 6af03d0). Download individual files, grab the standalone PlatformIO project archive, or flash the pre-built binary straight to an ESP32.
-          </p>
-        </div>
-
-        <div class="download-grid">
-          <a class="download-item" href="firmware/main.cpp" download>
-            <div>
-              <span class="download-title ltr-token" data-i18n="dlMainTitle">main.cpp</span>
-              <span class="download-desc" data-i18n="dlMainDesc">Complete 337-line ESP32 weather firmware source code.</span>
-            </div>
-            <span class="download-meta">C++ Source · 8.4 KB</span>
-          </a>
-
-          <a class="download-item" href="firmware/firmware.bin" download>
-            <div>
-              <span class="download-title ltr-token" data-i18n="dlBinTitle">firmware.bin</span>
-              <span class="download-desc" data-i18n="dlBinDesc">Compiled application binary ready to flash at 0x10000.</span>
-            </div>
-            <span class="download-meta">ESP32 Binary · 970 KB</span>
-          </a>
-
-          <a class="download-item" href="firmware/weather_cities_project.zip" download>
-            <div>
-              <span class="download-title ltr-token" data-i18n="dlZipTitle">weather_cities_project.zip</span>
-              <span class="download-desc" data-i18n="dlZipDesc">Standalone PlatformIO project including SingleButtonKit.</span>
-            </div>
-            <span class="download-meta">PlatformIO Zip · Ready to build</span>
-          </a>
-
-          <a class="download-item" href="ESP32_Weather_App_Report.pdf" target="_blank" rel="noopener">
-            <div>
-              <span class="download-title ltr-token" data-i18n="dlPdfTitle">ESP32_Weather_App_Report.pdf</span>
-              <span class="download-desc" data-i18n="dlPdfDesc">Formatted 5-page Technion project report with diagrams.</span>
-            </div>
-            <span class="download-meta">PDF Report · 5 Pages</span>
-          </a>
-        </div>
-
-        <div class="arch-grid">
-          <div class="arch-block">
-            <h3 data-i18n="arch1Title">Debounced 3-Button Input</h3>
-            <p data-i18n="arch1Body">GPIO 4 uses SingleButtonKit::button; GPIO 16 and GPIO 17 run a non-blocking EdgeButton state machine with INPUT_PULLUP and a 30 ms debounce window.</p>
+      <!-- Section 2: Hardware Components Used (BOM + Studio 4:3 Gallery) -->
+      <section id="components" class="sheet-section sheet-porcelain">
+        <div class="container">
+          <div class="section-intro">
+            <h2 data-i18n="bomTitle">Hardware Components Used</h2>
+            <p data-i18n="bomSubtitle">
+              Every module in the kit was photographed, checked for voltage tolerance and pin polarity, and verified individually on the breadboard prior to full assembly.
+            </p>
           </div>
-          <div class="arch-block">
-            <h3 data-i18n="arch2Title">Keyless Open-Meteo HTTPS</h3>
-            <p data-i18n="arch2Body">Associates with TechPublic (2.4 GHz) and queries api.open-meteo.com over TLS for temperature_2m and weather_code, parsing exact key offsets (+17 and +15 chars) with zero heap churn.</p>
+
+          <div class="ledger-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th data-i18n="bomColPart">Component</th>
+                  <th data-i18n="bomColSpec">Model &amp; Electrical Specs</th>
+                  <th data-i18n="bomColRole">Role in Weather Station</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-i18n="bom1Part">ESP32 DevKit Board</strong></td>
+                  <td><code data-i18n="bom1Spec">ESP-WROOM-32 (38-pin, CP2102 USB-UART)</code></td>
+                  <td data-i18n="bom1Role">Dual-core 240 MHz MCU with 2.4 GHz 802.11b/g/n Wi-Fi, 4 MB flash, hardware RNG, and 3.3 V AMS1117 regulator.</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="bom2Part">0.96" OLED Display</strong></td>
+                  <td><code data-i18n="bom2Spec">JMD0.96D-1 (SSD1306, 128×64 px, I²C 0x3C)</code></td>
+                  <td data-i18n="bom2Role">4-pin monochrome 1-bit display (GND, VCC, SCL, SDA) powered strictly at 3.3 V over 400 kHz hardware I²C.</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="bom3Part">Tactile Push-Buttons (×3)</strong></td>
+                  <td><code data-i18n="bom3Spec">6×6 mm 4-pin momentary SPST switches</code></td>
+                  <td data-i18n="bom3Role">Straddle the breadboard center trench on rows 20–25 to pull GPIO 17 (Haifa), GPIO 4 (Refresh), and GPIO 16 (Random) LOW.</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="bom4Part">Sound Buzzer</strong></td>
+                  <td><code data-i18n="bom4Spec">TMB12A03 (2-pin, positive lead marked +)</code></td>
+                  <td data-i18n="bom4Role">Driven by a non-blocking 1400 Hz, 30 ms PWM tone on GPIO 23 to confirm each button press.</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="bom5Part">Solderless Breadboard</strong></td>
+                  <td><code data-i18n="bom5Spec">400 tie-points, 30 rows (columns a–e / f–j)</code></td>
+                  <td data-i18n="bom5Role">Seats the 38-pin ESP32 across rows 1–19, switches on rows 20–25, OLED header on f26–f29, and left 3.3 V / GND rails.</td>
+                </tr>
+                <tr>
+                  <td><strong data-i18n="bom6Part">DuPont Jumpers &amp; USB Cable</strong></td>
+                  <td><code data-i18n="bom6Spec">M-M / M-F jumper wires + data Micro-USB</code></td>
+                  <td data-i18n="bom6Role">Routes power, I²C, and GPIO nets without soldering; links CP2102 UART to the host PC at 460,800 baud (COM6).</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="arch-block">
-            <h3 data-i18n="arch3Title">1-Bit Vector Icons &amp; Slide UI</h3>
-            <p data-i18n="arch3Body">Maps WMO codes (0 clear sun, 1–3 cloudy, 45/48 fog, 51+ rain, 71–77 snow, 95+ storm) into crisp Adafruit GFX primitives that slide in from x = 36 to 0.</p>
+
+          <div class="parts-gallery">
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-esp32-top.jpg" data-zoom-alt="ESP-WROOM-32 38-pin top silkscreen">
+                <img src="assets/part-esp32-top.jpg" alt="ESP-WROOM-32 38-pin top silkscreen" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph2Title">ESP-WROOM-32 (Top Pinout)</strong>
+                <span data-i18n="ph2Desc">38-pin silkscreen showing 3V3, GND, GPIO 4/16/17/21/22/23, CP2102 UART, and RST/BOOT buttons.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-esp32-bottom.jpg" data-zoom-alt="ESP32 DevKit underside 38 header pins">
+                <img src="assets/part-esp32-bottom.jpg" alt="ESP32 DevKit underside 38 header pins" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph1Title">ESP32 DevKit (Bottom Headers)</strong>
+                <span data-i18n="ph1Desc">Dual 19-pin 2.54 mm male headers that seat into columns a and j across breadboard rows 1–19.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-oled-front.jpg" data-zoom-alt="JMD0.96D-1 0.96 inch I2C OLED front">
+                <img src="assets/part-oled-front.jpg" alt="JMD0.96D-1 0.96 inch I2C OLED front" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph7Title">JMD0.96D-1 OLED (Front Panel)</strong>
+                <span data-i18n="ph7Desc">128×64 monochrome panel with top 4-pin header: GND, VCC (3.3 V), SCL, SDA.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-oled-back.jpg" data-zoom-alt="JMD0.96D-1 OLED back PCB">
+                <img src="assets/part-oled-back.jpg" alt="JMD0.96D-1 OLED back PCB" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph6Title">OLED Module (Back PCB)</strong>
+                <span data-i18n="ph6Desc">I²C address strapping pads (0x7A/0x7B 8-bit = 0x3D/0x3C 7-bit) and NFP1315/SSD1306 ribbon.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-buzzer.jpg" data-zoom-alt="TMB12A03 sound buzzer">
+                <img src="assets/part-buzzer.jpg" alt="TMB12A03 sound buzzer" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph3Title">TMB12A03 Sound Buzzer</strong>
+                <span data-i18n="ph3Desc">2-pin acoustic transducer with molded (+) polarity mark and longer anode lead for GPIO 23.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-buttons.jpg" data-zoom-alt="Three 6x6mm tactile push buttons">
+                <img src="assets/part-buttons.jpg" alt="Three 6x6mm tactile push buttons" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph4Title">Three 6×6 mm Tactile Switches</strong>
+                <span data-i18n="ph4Desc">Four-leg momentary switches used for Haifa (GPIO 17), Refresh (GPIO 4), and Random (GPIO 16).</span>
+              </figcaption>
+            </figure>
+
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-jumpers.jpg" data-zoom-alt="DuPont jumper wires">
+                <img src="assets/part-jumpers.jpg" alt="DuPont jumper wires" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph5Title">DuPont Jumper Leads</strong>
+                <span data-i18n="ph5Desc">Male-to-male and male-to-female jumpers for breadboard routing and off-board OLED placement.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="part-figure">
+              <button type="button" class="part-thumb-btn" data-zoom-src="assets/part-breadboard.jpg" data-zoom-alt="30-row solderless breadboard">
+                <img src="assets/part-breadboard.jpg" alt="30-row solderless breadboard" loading="lazy" />
+              </button>
+              <figcaption class="part-caption">
+                <strong data-i18n="ph9Title">30-Row Solderless Breadboard</strong>
+                <span data-i18n="ph9Desc">Split a–e and f–j tie-point strips across the center trench with independent left/right power rails.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
+      </section>
 
-        <div class="code-panel">
-          <div class="code-tabs-bar">
-            <div class="code-tabs" role="tablist" aria-label="Firmware files">
-              <button type="button" role="tab" class="code-tab" data-file="main.cpp" aria-selected="true">src/main.cpp</button>
-              <button type="button" role="tab" class="code-tab" data-file="platformio.ini" aria-selected="false">platformio.ini</button>
-              <button type="button" role="tab" class="code-tab" data-file="flash-commands.ps1" aria-selected="false">flash-commands.ps1</button>
+      <!-- Section 3: ESP32 Connections & Breadboard Wiring -->
+      <section id="wiring" class="sheet-section sheet-pure">
+        <div class="container">
+          <div class="section-intro">
+            <h2 data-i18n="wiringTitle">ESP32 Connections &amp; Breadboard Wiring</h2>
+            <p data-i18n="wiringSubtitle">
+              The 38-pin ESP32 straddles the center trench across rows 1–19 (antenna at row 1, USB facing row 30). Only the left power rails (red = 3.3 V, blue = GND) are energized.
+            </p>
+          </div>
+
+          <div class="schematic-frame">
+            <button type="button" class="schematic-zoom-btn" data-zoom-src="assets/wiring-diagram.svg" data-zoom-alt="ESP32 Weather Station Breadboard Wiring Diagram">
+              <img src="assets/wiring-diagram.svg" alt="Top-down ESP32 Weather Station breadboard wiring diagram" />
+            </button>
+            <div class="schematic-bar">
+              <span data-i18n="diagramNote">Click the diagram to inspect full-resolution coordinates, or open the vector SVG directly.</span>
+              <a href="assets/wiring-diagram.svg" target="_blank" rel="noopener" data-i18n="diagramSvgLink">Open Vector SVG</a>
             </div>
-            <button type="button" id="copyCodeBtn" class="copy-btn" data-i18n="copyBtn">Copy code</button>
           </div>
-          <pre class="code-pre"><code id="firmwareCodeContent"></code></pre>
-        </div>
-      </div>
-    </section>
 
-    <!-- Section 5: Engineering Build Notes -->
-    <section id="notes" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 data-i18n="notesTitle">Engineering Build Log &amp; Debugging Lessons</h2>
-          <p data-i18n="notesSubtitle">
-            Key hardware and embedded software issues diagnosed while bringing up the prototype on campus.
-          </p>
-        </div>
+          <div class="net-filter-bar" role="group" aria-label="Filter wiring connections">
+            <button type="button" class="net-chip" data-filter="all" aria-pressed="true" data-i18n="filterAll">All Connections (12)</button>
+            <button type="button" class="net-chip" data-filter="power" aria-pressed="false" data-i18n="filterPower">Power &amp; Ground</button>
+            <button type="button" class="net-chip" data-filter="oled" aria-pressed="false" data-i18n="filterOled">OLED (I²C)</button>
+            <button type="button" class="net-chip" data-filter="buttons" aria-pressed="false" data-i18n="filterButtons">3 Buttons</button>
+            <button type="button" class="net-chip" data-filter="buzzer" aria-pressed="false" data-i18n="filterBuzzer">Buzzer</button>
+            <button type="button" class="net-chip" data-filter="guard" aria-pressed="false" data-i18n="filterGuard">Do Not Wire</button>
+          </div>
 
-        <div class="notes-list">
-          <article class="note-item">
-            <h3 data-i18n="note1Title">1. Campus Wi-Fi Radio Band (2.4 GHz vs. 5 GHz)</h3>
-            <p data-i18n="note1Body">Technion's encrypted TechSec network appeared only on 5 GHz WPA2-Enterprise in the lab, whereas ESP-WROOM-32 supports 2.4 GHz 802.11b/g/n only. Switching to the open 2.4 GHz TechPublic SSID solved connectivity and TLS routing.</p>
-          </article>
-          <article class="note-item">
-            <h3 data-i18n="note2Title">2. Off-by-One Offset Turned 21.2 °C into 1.2 °C</h3>
-            <p data-i18n="note2Body">Reading temperature_2m at character offset +18 after its JSON key skipped the tens digit, displaying 1.2 °C when Haifa was 21.2 °C. Measuring the exact 17-character key literal ("temperature_2m":) aligned Serial and OLED output with the API.</p>
-          </article>
-          <article class="note-item">
-            <h3 data-i18n="note3Title">3. GPIO 0 Boot-Strap Contention</h3>
-            <p data-i18n="note3Body">An early jumper on GPIO 0 prevented the CP2102 DTR/RTS auto-reset circuit from entering UART download mode, leaving the board booting its factory Flappy demo. Leaving j14 empty restored hands-free USB uploads.</p>
-          </article>
-          <article class="note-item">
-            <h3 data-i18n="note4Title">4. esptool 5.4.0 vs. Bundled Uploader</h3>
-            <p data-i18n="note4Body">PlatformIO's bundled esptool 4.11.0 intermittently misread boot mode 0x13 on reset. Invoking esptool 5.4.0 directly from the Python 3.11 env flashed all four partitions cleanly at 460,800 baud with SHA-256 verification.</p>
-          </article>
+          <div class="ledger-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th data-i18n="wColNet">Signal Net</th>
+                  <th data-i18n="wColFrom">Breadboard Source</th>
+                  <th data-i18n="wColTo">ESP32 Pin / Destination</th>
+                  <th data-i18n="wColNotes">Electrical Role &amp; Notes</th>
+                </tr>
+              </thead>
+              <tbody id="wiringTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="protection-banner">
+            <h3 data-i18n="safetyTitle">Hardware Protection &amp; Boot-Strap Rules</h3>
+            <ul class="protection-grid">
+              <li data-i18n="safety1">Unplug Micro-USB before moving any jumper wire. If any chip feels warm, disconnect power immediately and check for a 3.3 V-to-GND short.</li>
+              <li data-i18n="safety2">Power the OLED strictly from 3.3 V (left red rail) — never wire the 5 V pin (a19).</li>
+              <li data-i18n="safety3">Keep tactile buttons on rows 20–25 clear of OLED rows f26–f29. A switch permanently ties its two same-side legs; sharing f27 (3.3 V) or f29 (SDA) shorts power into the data line.</li>
+              <li data-i18n="safety4">Leave GPIO 0 (j14) completely unconnected. GPIO 0 is sampled on reset to choose flash download mode; a wire on it blocks uploads.</li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Section 4: Firmware & End-to-End Flashing Guide -->
+      <section id="firmware" class="sheet-section sheet-porcelain">
+        <div class="container">
+          <div class="section-intro">
+            <h2 data-i18n="fwTitle">Firmware &amp; End-to-End Flashing Guide</h2>
+            <p data-i18n="fwSubtitle">
+              Written in C++ for Arduino-ESP32 with PlatformIO (commit 6af03d0). Download individual source files, grab the standalone PlatformIO project archive, or flash the compiled binary directly onto an ESP32.
+            </p>
+          </div>
+
+          <div class="artifact-strip">
+            <a class="artifact-link" href="firmware/main.cpp" download>
+              <div>
+                <span class="artifact-name ltr-token" data-i18n="dlMainTitle">main.cpp</span>
+                <span class="artifact-desc" data-i18n="dlMainDesc">Complete 337-line ESP32 weather firmware source code.</span>
+              </div>
+              <span class="artifact-tag ltr-token">C++ Source · 8.4 KB</span>
+            </a>
+
+            <a class="artifact-link" href="firmware/firmware.bin" download>
+              <div>
+                <span class="artifact-name ltr-token" data-i18n="dlBinTitle">firmware.bin</span>
+                <span class="artifact-desc" data-i18n="dlBinDesc">Compiled application binary ready to flash at 0x10000.</span>
+              </div>
+              <span class="artifact-tag ltr-token">ESP32 Binary · 970 KB</span>
+            </a>
+
+            <a class="artifact-link" href="firmware/weather_cities_project.zip" download>
+              <div>
+                <span class="artifact-name ltr-token" data-i18n="dlZipTitle">weather_cities_project.zip</span>
+                <span class="artifact-desc" data-i18n="dlZipDesc">Standalone PlatformIO project bundling SingleButtonKit.</span>
+              </div>
+              <span class="artifact-tag ltr-token">PlatformIO Archive</span>
+            </a>
+
+            <a class="artifact-link" href="ESP32_Weather_App_Report.pdf" target="_blank" rel="noopener">
+              <div>
+                <span class="artifact-name ltr-token" data-i18n="dlPdfTitle">ESP32_Weather_App_Report.pdf</span>
+                <span class="artifact-desc" data-i18n="dlPdfDesc">Formatted 5-page Technion engineering report with diagrams.</span>
+              </div>
+              <span class="artifact-tag ltr-token">PDF Report · 5 Pages</span>
+            </a>
+          </div>
+
+          <div class="pipeline-columns">
+            <div class="pipeline-col">
+              <h3 data-i18n="arch1Title">Debounced 3-Button Input</h3>
+              <p data-i18n="arch1Body">GPIO 4 uses SingleButtonKit::button; GPIO 16 and GPIO 17 run a non-blocking EdgeButton state machine with INPUT_PULLUP and a 30 ms debounce window.</p>
+            </div>
+            <div class="pipeline-col">
+              <h3 data-i18n="arch2Title">Keyless Open-Meteo HTTPS</h3>
+              <p data-i18n="arch2Body">Associates with TechPublic (2.4 GHz) and queries api.open-meteo.com over TLS for temperature_2m and weather_code, parsing exact key offsets (+17 and +15 chars) with zero heap churn.</p>
+            </div>
+            <div class="pipeline-col">
+              <h3 data-i18n="arch3Title">1-Bit Vector Icons &amp; Slide UI</h3>
+              <p data-i18n="arch3Body">Maps WMO codes (0 clear sun, 1–3 cloudy, 45/48 fog, 51+ rain, 71–77 snow, 95+ storm) into crisp Adafruit GFX primitives that slide in from x = 36 to 0.</p>
+            </div>
+          </div>
+
+          <div class="ide-window">
+            <div class="ide-header">
+              <div class="ide-tabs" role="tablist" aria-label="Firmware files">
+                <button type="button" role="tab" class="ide-tab" data-file="main.cpp" aria-selected="true">src/main.cpp</button>
+                <button type="button" role="tab" class="ide-tab" data-file="platformio.ini" aria-selected="false">platformio.ini</button>
+                <button type="button" role="tab" class="ide-tab" data-file="flash-commands.ps1" aria-selected="false">flash-commands.ps1</button>
+              </div>
+              <button type="button" id="copyCodeBtn" class="ide-copy-btn" data-i18n="copyBtn">Copy code</button>
+            </div>
+            <pre class="ide-pre"><code id="firmwareCodeContent"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Engineering Build Log -->
+      <section id="notes" class="sheet-section sheet-pure">
+        <div class="container">
+          <div class="section-intro">
+            <h2 data-i18n="notesTitle">Engineering Build Log &amp; Debugging Lessons</h2>
+            <p data-i18n="notesSubtitle">
+              Key hardware and embedded software issues diagnosed and solved while bringing up the prototype on campus.
+            </p>
+          </div>
+
+          <div class="log-matrix">
+            <article class="log-entry">
+              <h3 data-i18n="note1Title">1. Campus Wi-Fi Radio Band (2.4 GHz vs. 5 GHz)</h3>
+              <p data-i18n="note1Body">Technion's encrypted TechSec network appeared only on 5 GHz WPA2-Enterprise in the lab, whereas ESP-WROOM-32 supports 2.4 GHz 802.11b/g/n only. Switching to the open 2.4 GHz TechPublic SSID solved connectivity and TLS routing.</p>
+            </article>
+            <article class="log-entry">
+              <h3 data-i18n="note2Title">2. Off-by-One Offset Turned 21.2 °C into 1.2 °C</h3>
+              <p data-i18n="note2Body">Reading temperature_2m at character offset +18 after its JSON key skipped the tens digit, displaying 1.2 °C when Haifa was 21.2 °C. Measuring the exact 17-character key literal ("temperature_2m":) aligned Serial and OLED output with the API.</p>
+            </article>
+            <article class="log-entry">
+              <h3 data-i18n="note3Title">3. GPIO 0 Boot-Strap Contention</h3>
+              <p data-i18n="note3Body">An early jumper on GPIO 0 prevented the CP2102 DTR/RTS auto-reset circuit from entering UART download mode, leaving the board booting its factory Flappy demo. Leaving j14 empty restored hands-free USB uploads.</p>
+            </article>
+            <article class="log-entry">
+              <h3 data-i18n="note4Title">4. esptool 5.4.0 vs. Bundled Uploader</h3>
+              <p data-i18n="note4Body">PlatformIO's bundled esptool 4.11.0 intermittently misread boot mode 0x13 on reset. Invoking esptool 5.4.0 directly from the Python 3.11 env flashed all four partitions cleanly at 460,800 baud with SHA-256 verification.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="container footer-layout">
       <div>
-        <div data-i18n="footerCourse">
-          Submitted for Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter) · נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714
+        <div class="footer-primary" data-i18n="footerCourse">
+          Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter) | נושאים נבחרים: כלי AI גנרטיביים - חורף
         </div>
-        <div class="footer-authors" data-i18n="footerAuthors">
-          Authors: Saurav Ramachandra Rao (saurav.rao@campus.technion.ac.il) · Liza Zaritsky (liza@campus.technion.ac.il) · Gal Goldstein (g-gal@campus.technion.ac.il)
+        <div data-i18n="footerAuthors">
+          Saurav Ramachandra Rao (saurav.rao@campus.technion.ac.il) · Liza Zaritsky (liza@campus.technion.ac.il) · Gal Goldstein (g-gal@campus.technion.ac.il)
         </div>
       </div>
-      <div>
+      <div class="footer-links">
         <a href="https://github.com/SauravOfTechnion/Hackathon" target="_blank" rel="noopener">GitHub Repository</a>
-        &nbsp;|&nbsp;
         <a href="ESP32_Weather_App_Report.pdf" target="_blank" rel="noopener">Technical Report (PDF)</a>
+        <a href="firmware/weather_cities_project.zip" download>Firmware Bundle (.zip)</a>
       </div>
     </div>
   </footer>
 
-  <!-- Image Lightbox Modal -->
+  <!-- Lightbox Modal -->
   <dialog id="lightboxDialog" class="lightbox" aria-label="Enlarged diagram or component photo">
     <div class="lightbox-inner">
       <img id="lightboxImg" src="" alt="" />
       <div class="lightbox-bar">
         <span id="lightboxCaption"></span>
-        <button type="button" id="lightboxClose" class="copy-btn" data-i18n="closeModal">Close</button>
+        <button type="button" id="lightboxClose" class="ide-copy-btn" data-i18n="closeModal">Close</button>
       </div>
     </div>
   </dialog>

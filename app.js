@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ESP32 Wi-Fi Weather Station — Interactive Hardware Simulator, Bilingual
-   (English / Hebrew) Content Engine, Firmware Viewer & Video Chapters
+   ESP32 Wi-Fi Weather Station — Interactive Hardware Console, Bilingual
+   (English / Hebrew) Content Engine, Video Sync & Firmware Inspector
    Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter)
    Authors: Saurav Ramachandra Rao, Liza Zaritsky, Gal Goldstein
    ========================================================================== */
@@ -35,45 +35,47 @@
     en: {
       pageTitle: "ESP32 Wi-Fi Weather Station — Technion 00360714",
       brandTitle: "ESP32 Wi-Fi Weather Station",
-      brandCourse: "Technion — Selected Topics: Generative AI Tools (Winter, 00360714)",
+      brandCourse: "Technion — Selected Topics: Generative AI Tools (00360714)",
       navVideo: "Live Demo",
       navComponents: "Components",
       navWiring: "Wiring",
       navFirmware: "Firmware",
-      navNotes: "Build Notes",
-      courseBadge: "Technion — Israel Institute of Technology | Selected Topics: Generative AI Tools — Winter — 00360714 (נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714)",
+      navNotes: "Build Log",
+
+      courseCodePill: "Technion — Course 00360714 (Winter)",
+      courseSubtitle: "Selected Topics: Generative AI Tools | נושאים נבחרים: כלי AI גנרטיביים - חורף",
       heroTitle: "ESP32 Wi-Fi Weather Station",
-      heroLead: "A breadboard weather instrument built around a 38-pin ESP-WROOM-32, a 0.96-inch SSD1306 OLED screen, three tactile push-buttons, and an electromagnetic buzzer. Over campus Wi-Fi and the Open-Meteo HTTPS API, it displays live city temperatures and procedural 1-bit weather icons.",
+      heroLead: "A standalone breadboard meteorological instrument built around a 38-pin ESP-WROOM-32, a 0.96-inch SSD1306 OLED display, three momentary switches, and an acoustic buzzer. Over campus Wi-Fi and the Open-Meteo HTTPS API, it renders live temperatures and procedural 1-bit weather icons for 18 global cities.",
       ctaVideo: "Watch Hardware Demo",
       ctaFirmware: "Download Firmware & Code",
-      ctaReport: "Read Technical Report (PDF)",
-      authorsHeading: "Project Team — Technion Course 00360714",
-      simCaption: "Interactive 128×64 SSD1306 replica running the exact firmware pixel geometry and querying live Open-Meteo temperatures for all 18 built-in cities. Press Haifa, Refresh, or Random.",
+      ctaReport: "Technical Report (PDF)",
+      authorsHeading: "Project Authors",
+      simCaption: "Pixel-accurate 128×64 SSD1306 replica executing the exact C++ icon geometry and fetching live Open-Meteo readings. Press Haifa, Refresh, or Random.",
 
       videoTitle: "Final Hardware Demonstration",
-      videoSubtitle: "Recorded live on the Technion campus over the open 2.4 GHz TechPublic network (enable sound to hear voice narration and the 1400 Hz buzzer confirmation chirps).",
-      videoMetaLeft: "Source: Videos/Video1.mp4 · 1280×720 · 30 fps with stereo audio",
-      videoMetaRight: "Network: TechPublic (2.4 GHz) · API: Open-Meteo HTTPS",
-      chaptersTitle: "Timestamped Walkthrough",
-      chaptersHint: "Select any moment to jump the video directly to that hardware test:",
+      videoSubtitle: "Recorded live on the Technion campus over the open 2.4 GHz TechPublic wireless network. Unmute the player to hear the spoken walkthrough and the 1400 Hz buzzer confirmation chirps on each button press.",
+      videoMetaLeft: "Videos/Video1.mp4 · 1280×720 · 30 fps · Stereo AAC",
+      videoMetaRight: "Wi-Fi: TechPublic (2.4 GHz) · Open-Meteo HTTPS",
+      chaptersTitle: "Timestamped Sequence",
+      chaptersHint: "Click any step to seek directly to that test on the breadboard:",
       chap1: "Hardware RST press — joins TechPublic and slides in Haifa (21.8 °C)",
       chap2: "Middle button (GPIO 4 · Refresh) — 1400 Hz chirp and live Haifa re-fetch",
       chap3: "Right button (GPIO 16 · Random) — 10-city shuffle lands on Reykjavik (1.3 °C)",
       chap4: "Right button (GPIO 16 · Random) — shuffles and fetches Mumbai (32.0 °C)",
       chap5: "Right button (GPIO 16 · Random) — shuffles and fetches Honolulu (21.0 °C)",
-      chap6: "Left button (GPIO 17 · Haifa) — returns home to Haifa (21.8 °C)",
+      chap6: "Left button (GPIO 17 · Haifa) — returns home immediately to Haifa (21.8 °C)",
       snapHaifa: "Boot / Home: Haifa",
       snapReyk: "Random #1: Reykjavik",
       snapMumbai: "Random #2: Mumbai",
       snapHonolulu: "Random #3: Honolulu",
 
       bomTitle: "Hardware Components Used",
-      bomSubtitle: "Every module in the kit was photographed, checked for voltage tolerance, and verified on the breadboard before writing the weather firmware.",
+      bomSubtitle: "Every module in the kit was photographed, checked for voltage tolerance and pin polarity, and verified individually on the breadboard prior to full assembly.",
       bomColPart: "Component",
       bomColSpec: "Model & Electrical Specs",
       bomColRole: "Role in Weather Station",
       bom1Part: "ESP32 DevKit Board",
-      bom1Spec: "ESP-WROOM-32 (38-pin, CP2102 USB-UART, Micro-USB)",
+      bom1Spec: "ESP-WROOM-32 (38-pin, CP2102 USB-UART)",
       bom1Role: "Dual-core 240 MHz MCU with 2.4 GHz 802.11b/g/n Wi-Fi, 4 MB flash, hardware RNG, and 3.3 V AMS1117 regulator.",
       bom2Part: "0.96\" OLED Display",
       bom2Spec: "JMD0.96D-1 (SSD1306, 128×64 px, I²C 0x3C)",
@@ -110,7 +112,7 @@
 
       wiringTitle: "ESP32 Connections & Breadboard Wiring",
       wiringSubtitle: "The 38-pin ESP32 straddles the center trench across rows 1–19 (antenna at row 1, USB facing row 30). Only the left power rails (red = 3.3 V, blue = GND) are energized.",
-      diagramNote: "Click the diagram to inspect full-resolution coordinates, or download the vector SVG.",
+      diagramNote: "Click the diagram to inspect full-resolution coordinates, or open the vector SVG directly.",
       diagramSvgLink: "Open Vector SVG",
       filterAll: "All Connections (12)",
       filterPower: "Power & Ground",
@@ -129,15 +131,15 @@
       safety4: "Leave GPIO 0 (j14) completely unconnected. GPIO 0 is sampled on reset to choose flash download mode; a wire on it blocks uploads.",
 
       fwTitle: "Firmware & End-to-End Flashing Guide",
-      fwSubtitle: "Written in C++ for Arduino-ESP32 with PlatformIO (commit 6af03d0). Download individual files, grab the standalone PlatformIO project archive, or flash the pre-built binary straight to an ESP32.",
+      fwSubtitle: "Written in C++ for Arduino-ESP32 with PlatformIO (commit 6af03d0). Download individual source files, grab the standalone PlatformIO project archive, or flash the compiled binary directly onto an ESP32.",
       dlMainTitle: "main.cpp",
       dlMainDesc: "Complete 337-line ESP32 weather firmware source code.",
       dlBinTitle: "firmware.bin",
       dlBinDesc: "Compiled application binary ready to flash at 0x10000.",
       dlZipTitle: "weather_cities_project.zip",
-      dlZipDesc: "Standalone PlatformIO project including SingleButtonKit.",
+      dlZipDesc: "Standalone PlatformIO project bundling SingleButtonKit.",
       dlPdfTitle: "ESP32_Weather_App_Report.pdf",
-      dlPdfDesc: "Formatted 5-page Technion project report with diagrams.",
+      dlPdfDesc: "Formatted 5-page Technion engineering report with diagrams.",
 
       arch1Title: "Debounced 3-Button Input",
       arch1Body: "GPIO 4 uses SingleButtonKit::button; GPIO 16 and GPIO 17 run a non-blocking EdgeButton state machine with INPUT_PULLUP and a 30 ms debounce window.",
@@ -149,7 +151,7 @@
       copiedBtn: "Copied!",
 
       notesTitle: "Engineering Build Log & Debugging Lessons",
-      notesSubtitle: "Key hardware and embedded software issues diagnosed while bringing up the prototype on campus.",
+      notesSubtitle: "Key hardware and embedded software issues diagnosed and solved while bringing up the prototype on campus.",
       note1Title: "1. Campus Wi-Fi Radio Band (2.4 GHz vs. 5 GHz)",
       note1Body: "Technion's encrypted TechSec network appeared only on 5 GHz WPA2-Enterprise in the lab, whereas ESP-WROOM-32 supports 2.4 GHz 802.11b/g/n only. Switching to the open 2.4 GHz TechPublic SSID solved connectivity and TLS routing.",
       note2Title: "2. Off-by-One Offset Turned 21.2 °C into 1.2 °C",
@@ -159,35 +161,37 @@
       note4Title: "4. esptool 5.4.0 vs. Bundled Uploader",
       note4Body: "PlatformIO's bundled esptool 4.11.0 intermittently misread boot mode 0x13 on reset. Invoking esptool 5.4.0 directly from the Python 3.11 env flashed all four partitions cleanly at 460,800 baud with SHA-256 verification.",
 
-      footerCourse: "Submitted for Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter) · נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714",
-      footerAuthors: "Authors: Saurav Ramachandra Rao (saurav.rao@campus.technion.ac.il) · Liza Zaritsky (liza@campus.technion.ac.il) · Gal Goldstein (g-gal@campus.technion.ac.il)",
+      footerCourse: "Technion Course 00360714 — Selected Topics: Generative AI Tools (Winter) | נושאים נבחרים: כלי AI גנרטיביים - חורף",
+      footerAuthors: "Saurav Ramachandra Rao (saurav.rao@campus.technion.ac.il) · Liza Zaritsky (liza@campus.technion.ac.il) · Gal Goldstein (g-gal@campus.technion.ac.il)",
       closeModal: "Close"
     },
 
     he: {
-      pageTitle: "תחנת מזג אוויר חכמה מבוססת ESP32 — טכניון 00360714",
+      pageTitle: "תחנת מזג אוויר אלחוטית ESP32 — טכניון 00360714",
       brandTitle: "תחנת מזג אוויר ESP32",
-      brandCourse: "הטכניון · נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714",
+      brandCourse: "הטכניון — נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714",
       navVideo: "הדגמה חיה",
       navComponents: "רכיבים",
-      navWiring: "חיווט וחיבורים",
+      navWiring: "חיווט",
       navFirmware: "קושחה וקוד",
       navNotes: "יומן הנדסי",
-      courseBadge: "הטכניון – מכון טכנולוגי לישראל · נושאים נבחרים: כלי AI גנרטיביים - חורף - 00360714 (Selected Topics: Generative AI Tools — Winter)",
+
+      courseCodePill: "הטכניון — קורס 00360714 (סמסטר חורף)",
+      courseSubtitle: "נושאים נבחרים: כלי AI גנרטיביים - חורף | Selected Topics: Generative AI Tools",
       heroTitle: "תחנת מזג אוויר אלחוטית מבוססת ESP32",
-      heroLead: "מערכת משובצת שלמה על מטריצה (Breadboard) המשלבת בקר ESP-WROOM-32 בעל 38 פינים, צג OLED בגודל 0.96 אינץ' (SSD1306), שלושה לחצנים טקטיליים וזמזם קולי. המערכת מתחברת לרשת ה-Wi-Fi בקמפוס, מתשאלת את שירות Open-Meteo בזמן אמת ומציגה טמפרטורה ואייקוני מזג אוויר וקטוריים.",
-      ctaVideo: "צפייה בסרטון ההדגמה",
+      heroLead: "מכשיר מדידה מטאורולוגי עצמאי על מטריצה (Breadboard) המבוסס על בקר ESP-WROOM-32 בעל 38 פינים, צג OLED בגודל 0.96 אינץ' (SSD1306), שלושה לחצנים טקטיליים וזמזם אקוסטי. המערכת מתחברת לרשת ה-Wi-Fi בקמפוס, מתשאלת את שירות Open-Meteo בזמן אמת ומציגה טמפרטורות ואייקונים וקטוריים עבור 18 ערים בעולם.",
+      ctaVideo: "צפייה בהדגמת החומרה",
       ctaFirmware: "הורדת קושחה וקוד מקור",
-      ctaReport: "קריאת הדו\"ח הטכני (PDF)",
-      authorsHeading: "צוות הפרויקט — קורס 00360714 בטכניון",
-      simCaption: "סימולטור אינטראקטיבי ברזולוציית 128×64 פיקסלים המריץ את לוגיקת הציור המדויקת מהקושחה ומושך נתוני אמת מ-Open-Meteo עבור כל 18 הערים. לחצו על Haifa,‏ Refresh או Random.",
+      ctaReport: "דו\"ח טכני מלא (PDF)",
+      authorsHeading: "מגישי הפרויקט",
+      simCaption: "סימולטור נאמן למקור ברזולוציית 128×64 פיקסלים המריץ את פונקציות הציור המדויקות מהקושחה ומושך נתוני אמת מ-Open-Meteo. לחצו על Haifa,‏ Refresh או Random.",
 
       videoTitle: "תוצאה סופית — הדגמת חומרה חיה",
-      videoSubtitle: "צולם בקמפוס הטכניון בחיבור לרשת האלחוטית הפתוחה TechPublic בתדר 2.4GHz (הפעילו שמע להאזנה להסבר הקולי ולצפצופי האישור של הזמזם בתדר 1400Hz).",
-      videoMetaLeft: "מקור: Videos/Video1.mp4 · 1280×720 · 30fps כולל שמע",
-      videoMetaRight: "רשת: TechPublic (2.4GHz) · ממשק: Open-Meteo HTTPS",
-      chaptersTitle: "ניווט מהיר לפי נקודות זמן בסרטון",
-      chaptersHint: "לחצו על כל שלב כדי לדלג ישירות לבדיקת החומרה המתאימה בסרטון:",
+      videoSubtitle: "צולם בקמפוס הטכניון בחיבור לרשת האלחוטית הפתוחה TechPublic בתדר 2.4GHz. הפעילו שמע בנגן להאזנה להסבר הקולי ולצפצופי הזמזם בתדר 1400Hz בכל לחיצה.",
+      videoMetaLeft: "Videos/Video1.mp4 · 1280×720 · 30fps · שמע סטריאו",
+      videoMetaRight: "Wi-Fi: TechPublic (2.4GHz) · Open-Meteo HTTPS",
+      chaptersTitle: "ניווט לפי נקודות זמן בסרטון",
+      chaptersHint: "לחצו על כל שלב לדילוג ישיר לבדיקת החומרה המתאימה בווידאו:",
       chap1: "לחיצה על RST בבקר — התחברות ל-TechPublic והחלקת כרטיס חיפה (21.8°C)",
       chap2: "לחצן אמצעי (GPIO 4 · Refresh) — צפצוף 1400Hz ורענון קריאה חיה לחיפה",
       chap3: "לחצן ימני (GPIO 16 · Random) — הגרלת 10 ערים ועצירה ברייקיאוויק (1.3°C)",
@@ -200,12 +204,12 @@
       snapHonolulu: "הגרלה 3: הונולולו",
 
       bomTitle: "רכיבי החומרה בפרויקט",
-      bomSubtitle: "כל רכיבי הערכה צולמו, נבדקו להתאמת מתחים ואומתו חשמלית על המטריצה בטרם כתיבת קושחת מזג האוויר.",
+      bomSubtitle: "כל רכיב בערכה צולם, נבדק להתאמת מתחים וקוטביות פינים, ואומת בנפרד על המטריצה לפני ההרכבה המלאה.",
       bomColPart: "רכיב",
       bomColSpec: "דגם ומפרט חשמלי",
       bomColRole: "תפקיד במערכת",
       bom1Part: "לוח פיתוח ESP32",
-      bom1Spec: "ESP-WROOM-32 (38 פינים, שבב CP2102, חיבור Micro-USB)",
+      bom1Spec: "ESP-WROOM-32 (38 פינים, CP2102 USB-UART)",
       bom1Role: "מיקרו-בקר דו-ליבתי ב-240MHz עם רדיו Wi-Fi בתדר 2.4GHz, זיכרון פלאש 4MB ומייצב מתח 3.3V.",
       bom2Part: "צג OLED בגודל 0.96 אינץ'",
       bom2Spec: "JMD0.96D-1 (בקר SSD1306, רזולוציה 128×64, I²C 0x3C)",
@@ -219,11 +223,11 @@
       bom5Part: "מטריצה ללא הלחמה (Breadboard)",
       bom5Spec: "400 נקודות חיבור, 30 שורות (עמודות a–e / f–j)",
       bom5Role: "נושאת את ה-ESP32 בשורות 1–19, את שלושת הלחצנים בשורות 20–25, את צג ה-OLED ב-f26–f29 ואת פסי המתח השמאליים.",
-      bom6Part: "חוטי גישור וכבל USB להעברת נתונים",
+      bom6Part: "חוטי גישור וכבל USB לנתונים",
       bom6Spec: "ג'מפרים DuPont (זכר-זכר / זכר-נקבה) + כבל Micro-USB",
       bom6Role: "מנתבים מתחים, אפיק I²C ואותות בקרה ללא הלחמה; מאפשרים צריבת קושחה במהירות 460,800 באוד בפורט COM6.",
 
-      ph2Title: "ESP-WROOM-32 (מבט עילי וסימון פינים)",
+      ph2Title: "ESP-WROOM-32 (מבט עילי ופינים)",
       ph2Desc: "לוח 38 פינים עם סימון מלא של 3V3, אדמות, פיני GPIO, ממיר CP2102 ולחצני RST ו-BOOT.",
       ph1Title: "לוח ESP32 (מבט תחתון)",
       ph1Desc: "שתי שורות של 19 פינים הננעצות בעמודות a ו-j לאורך שורות 1–19 במטריצה.",
@@ -242,14 +246,14 @@
 
       wiringTitle: "סכמת חיבורים וחיווט ה-ESP32 על המטריצה",
       wiringSubtitle: "בקר ה-ESP32 ממוקם מעל התעלה המרכזית בשורות 1–19 (האנטנה בשורה 1, שקע ה-USB פונה לשורה 30). רק פסי המתח השמאליים (אדום = 3.3V, כחול = GND) מוזנים.",
-      diagramNote: "לחצו על הסכמה להגדלה ברזולוציה מלאה, או פתחו את קובץ ה-SVG הווקטורי.",
+      diagramNote: "לחצו על הסכמה להגדלה ברזולוציה מלאה, או פתחו ישירות את קובץ ה-SVG הווקטורי.",
       diagramSvgLink: "פתיחת סכמת SVG",
       filterAll: "כל החיבורים (12)",
       filterPower: "מתח ואדמה",
       filterOled: "צג OLED (I²C)",
       filterButtons: "3 לחצנים",
       filterBuzzer: "זמזם",
-      filterGuard: "פינים אסורים לחיווט",
+      filterGuard: "אסורים לחיווט",
       wColNet: "קו אות",
       wColFrom: "נקודת מוצא במטריצה",
       wColTo: "פין ESP32 / יעד",
@@ -281,7 +285,7 @@
       copiedBtn: "הועתק!",
 
       notesTitle: "יומן פיתוח הנדסי ופתרון תקלות חומרה/תוכנה",
-      notesSubtitle: "אתגרים מרכזיים שאובחנו ונפתרו במהלך הקמת המערכת ובדיקתה בקמפוס.",
+      notesSubtitle: "אתגרים מרכזיים שאובחנו ונפתרו במהלך הקמת אב-הטיפוס ובדיקתו בקמפוס.",
       note1Title: "1. תדר רדיו Wi-Fi בקמפוס (2.4GHz לעומת 5GHz)",
       note1Body: "רשת TechSec המוצפנת בטכניון שידרה במעבדה בתדר 5GHz Enterprise בלבד, בעוד מקלט ה-ESP-WROOM-32 תומך ב-2.4GHz בלבד. המעבר לרשת הפתוחה TechPublic ב-2.4GHz פתר מיד את החיבור וקריאות ה-HTTPS.",
       note2Title: "2. שגיאת היסט של תו בודד שהפכה 21.2°C ל-1.2°C",
@@ -291,13 +295,13 @@
       note4Title: "4. שימוש ב-esptool 5.4.0 לעומת הגרסה המובנית",
       note4Body: "גרסת esptool 4.11.0 המובנית ב-PlatformIO פירשה באופן שגוי את מצב האתחול 0x13. הרצה ישירה של esptool 5.4.0 מתוך הסביבה הווירטואלית צרבה ואימתה את כל ארבע המחיצות בהצלחה ב-460,800 באוד.",
 
-      footerCourse: "הוגש במסגרת קורס 00360714 בטכניון — נושאים נבחרים: כלי AI גנרטיביים - חורף · Selected Topics: Generative AI Tools (Winter)",
-      footerAuthors: "מגישים: Saurav Ramachandra Rao (saurav.rao@campus.technion.ac.il) · Liza Zaritsky (liza@campus.technion.ac.il) · Gal Goldstein (g-gal@campus.technion.ac.il)",
+      footerCourse: "קורס 00360714 בטכניון — נושאים נבחרים: כלי AI גנרטיביים - חורף | Selected Topics: Generative AI Tools (Winter)",
+      footerAuthors: "Saurav Ramachandra Rao (saurav.rao@campus.technion.ac.il) · Liza Zaritsky (liza@campus.technion.ac.il) · Gal Goldstein (g-gal@campus.technion.ac.il)",
       closeModal: "סגירה"
     }
   };
 
-  // Wiring table rows (bilingual notes + net category tags)
+  // Wiring table rows
   const WIRING_ROWS = [
     {
       cat: "power",
@@ -421,7 +425,7 @@
     }
   ];
 
-  // --- 3. Embedded Firmware Files for Zero-Latency Tabbed Viewer -----------
+  // --- 3. Embedded Firmware Source for Zero-Latency Tabbed Console ----------
   const CODE_FILES = {
     "main.cpp": `// Three buttons: refresh this city, jump to a random city, return to Haifa.
 #include <SingleButtonKit.h>
@@ -800,7 +804,6 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
   const H = 64;
   const vram = new Uint8Array(W * H);
 
-  // Compact 5x7 ASCII bitmap font matching classic Adafruit GFX proportions
   const FONT5X7 = {
     " ": [0x00,0x00,0x00,0x00,0x00], "-": [0x08,0x08,0x08,0x08,0x08], ".": [0x00,0x60,0x60,0x00,0x00],
     "0": [0x3E,0x51,0x49,0x45,0x3E], "1": [0x00,0x42,0x7F,0x40,0x00], "2": [0x42,0x61,0x51,0x49,0x46],
@@ -825,16 +828,11 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     "w": [0x3C,0x40,0x30,0x40,0x3C], "x": [0x44,0x28,0x10,0x28,0x44], "y": [0x0C,0x50,0x50,0x50,0x3C]
   };
 
-  function clearVram() {
-    vram.fill(0);
-  }
+  function clearVram() { vram.fill(0); }
 
   function setPx(x, y, c = 1) {
-    const ix = Math.round(x);
-    const iy = Math.round(y);
-    if (ix >= 0 && ix < W && iy >= 0 && iy < H) {
-      vram[iy * W + ix] = c ? 1 : 0;
-    }
+    const ix = Math.round(x), iy = Math.round(y);
+    if (ix >= 0 && ix < W && iy >= 0 && iy < H) vram[iy * W + ix] = c ? 1 : 0;
   }
 
   function drawLine(x0, y0, x1, y1, c = 1) {
@@ -914,7 +912,6 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     }
   }
 
-  // Exact icon primitives ported line-by-line from src/main.cpp
   function thickLine(x0, y0, x1, y1) {
     drawLine(x0, y0, x1, y1, 1);
     drawLine(x0 + 1, y0, x1 + 1, y1, 1);
@@ -986,15 +983,15 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     for (let i = 0; i < W * H; i++) {
       const on = vram[i] === 1;
       const p = i * 4;
-      d[p] = on ? 228 : 5;
-      d[p + 1] = on ? 248 : 9;
-      d[p + 2] = on ? 255 : 17;
+      // Luminous cyan-ice phosphor matching physical JMD0.96D-1 panel
+      d[p] = on ? 210 : 3;
+      d[p + 1] = on ? 249 : 6;
+      d[p + 2] = on ? 255 : 12;
       d[p + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
   }
 
-  // Web Audio 1400 Hz 30 ms buzzer chirp (matches beep(1400, 30) in src/main.cpp)
   let soundEnabled = true;
   let audioCtx = null;
   function playBuzzerChirp() {
@@ -1006,15 +1003,13 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
       const gain = audioCtx.createGain();
       osc.type = "square";
       osc.frequency.setValueAtTime(1400, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.032);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
       osc.stop(audioCtx.currentTime + 0.034);
-    } catch (_) {
-      // Ignore if Web Audio unavailable
-    }
+    } catch (_) {}
   }
 
   let simCityIdx = 0;
@@ -1029,9 +1024,7 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     clearVram();
     fillRect(0, 0, 128, 14, 1);
     drawText(actionLabel, 4, 3, 1, 0);
-    if (simHaveReading) {
-      drawIcon(simCode, 22 + offsetX, 40);
-    }
+    if (simHaveReading) drawIcon(simCode, 22 + offsetX, 40);
     drawText(CITIES[simCityIdx].name, 52 + offsetX, 22, 1, 1);
     const tempStr = simHaveReading ? `${simTemp.toFixed(1)} C` : "--";
     drawText(tempStr, 52 + offsetX, 38, 2, 1);
@@ -1062,7 +1055,6 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
       simCode = Number(json.current.weather_code);
       simHaveReading = true;
     } catch (_) {
-      // Offline / sandboxed preview fallback to verified campus reading
       simTemp = city.fallbackTemp;
       simCode = city.fallbackCode;
       simHaveReading = true;
@@ -1117,7 +1109,7 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     }
   }
 
-  document.querySelectorAll(".tactile-btn[data-sim]").forEach((btn) => {
+  document.querySelectorAll(".hw-switch[data-sim]").forEach((btn) => {
     btn.addEventListener("click", () => triggerSimButton(btn.dataset.sim));
   });
 
@@ -1126,13 +1118,15 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     audioToggle.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       audioToggle.setAttribute("aria-pressed", String(soundEnabled));
-      audioToggle.textContent = soundEnabled ? "Buzzer: ON" : "Buzzer: MUTE";
+      audioToggle.textContent = soundEnabled ? "1400 Hz: ON" : "1400 Hz: OFF";
     });
   }
 
-  // --- 5. Video Chapter Seeking --------------------------------------------
+  // --- 5. Video Chapter Seeking & Active Playback Highlight ----------------
   const demoVideo = document.getElementById("demoVideo");
-  document.querySelectorAll(".chapter-btn[data-seek]").forEach((btn) => {
+  const chapterSteps = Array.from(document.querySelectorAll(".chapter-step[data-seek]"));
+
+  document.querySelectorAll("[data-seek]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!demoVideo) return;
       demoVideo.currentTime = Number(btn.dataset.seek);
@@ -1141,7 +1135,18 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     });
   });
 
-  // --- 6. Wiring Table Rendering & Net Category Filter ---------------------
+  if (demoVideo && chapterSteps.length) {
+    demoVideo.addEventListener("timeupdate", () => {
+      const t = demoVideo.currentTime;
+      chapterSteps.forEach((step) => {
+        const start = Number(step.dataset.seek);
+        const end = Number(step.dataset.end || 999);
+        step.classList.toggle("is-current", t >= start && t < end);
+      });
+    });
+  }
+
+  // --- 6. Wiring Table Rendering & Net Filter ------------------------------
   let currentLang = "en";
   let activeNetFilter = "all";
 
@@ -1154,7 +1159,7 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
         const netLabel = currentLang === "he" ? r.netHe : r.netEn;
         const noteLabel = currentLang === "he" ? r.noteHe : r.noteEn;
         return `<tr>
-          <td><span class="net-dot" style="background:${r.color}"></span><strong>${netLabel}</strong></td>
+          <td><span class="wire-swatch" style="background:${r.color}"></span><strong>${netLabel}</strong></td>
           <td><code>${r.from}</code></td>
           <td><code>${r.to}</code></td>
           <td>${noteLabel}</td>
@@ -1163,31 +1168,29 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
       .join("");
   }
 
-  document.querySelectorAll(".filter-chip[data-filter]").forEach((chip) => {
+  document.querySelectorAll(".net-chip[data-filter]").forEach((chip) => {
     chip.addEventListener("click", () => {
       activeNetFilter = chip.dataset.filter;
-      document.querySelectorAll(".filter-chip[data-filter]").forEach((c) => {
+      document.querySelectorAll(".net-chip[data-filter]").forEach((c) => {
         c.setAttribute("aria-pressed", String(c === chip));
       });
       renderWiringTable();
     });
   });
 
-  // --- 7. Firmware Code Tabs & Copy Button ---------------------------------
+  // --- 7. IDE Firmware Tabs & Copy Button ----------------------------------
   let activeCodeKey = "main.cpp";
   const codeBlockEl = document.getElementById("firmwareCodeContent");
   const copyCodeBtn = document.getElementById("copyCodeBtn");
 
   function renderCodeTab() {
-    if (codeBlockEl) {
-      codeBlockEl.textContent = CODE_FILES[activeCodeKey] || "";
-    }
+    if (codeBlockEl) codeBlockEl.textContent = CODE_FILES[activeCodeKey] || "";
   }
 
-  document.querySelectorAll(".code-tab[data-file]").forEach((tab) => {
+  document.querySelectorAll(".ide-tab[data-file]").forEach((tab) => {
     tab.addEventListener("click", () => {
       activeCodeKey = tab.dataset.file;
-      document.querySelectorAll(".code-tab[data-file]").forEach((t) => {
+      document.querySelectorAll(".ide-tab[data-file]").forEach((t) => {
         t.setAttribute("aria-selected", String(t === tab));
       });
       renderCodeTab();
@@ -1219,7 +1222,9 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
       lightboxImg.alt = el.dataset.zoomAlt || "";
       if (lightboxCap) {
         const card = el.closest("figure");
-        lightboxCap.textContent = card ? card.querySelector("figcaption")?.innerText.trim() || "" : (el.dataset.zoomAlt || "");
+        lightboxCap.textContent = card
+          ? card.querySelector("figcaption")?.innerText.replace(/\s+/g, " ").trim() || ""
+          : el.dataset.zoomAlt || "";
       }
       lightbox.showModal();
     });
@@ -1232,7 +1237,27 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     });
   }
 
-  // --- 9. Bilingual Language Engine (EN LTR <-> HE RTL) --------------------
+  // --- 9. Scroll-Spy Navigation Highlight ----------------------------------
+  const navAnchors = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+  if ("IntersectionObserver" in window && navAnchors.length) {
+    const sections = navAnchors
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navAnchors.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === id));
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px" }
+    );
+    sections.forEach((s) => obs.observe(s));
+  }
+
+  // --- 10. Bilingual Language Engine (EN LTR <-> HE RTL) -------------------
   function applyLanguage(lang) {
     currentLang = lang === "he" ? "he" : "en";
     const dict = I18N[currentLang];
@@ -1245,9 +1270,7 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
 
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const key = node.dataset.i18n;
-      if (dict[key] !== undefined) {
-        node.textContent = dict[key];
-      }
+      if (dict[key] !== undefined) node.textContent = dict[key];
     });
 
     document.querySelectorAll(".lang-btn[data-lang]").forEach((btn) => {
@@ -1264,7 +1287,6 @@ python -m esptool --chip esp32 --port COM6 --baud 460800 \`
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
 
-  // Initialize language from URL ?lang=he or saved preference
   const params = new URLSearchParams(window.location.search);
   const urlLang = params.get("lang");
   let savedLang = "en";
